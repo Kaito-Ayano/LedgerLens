@@ -34,8 +34,10 @@ async function fuse(claim, ruleResult, opts) {
 
   // RAG 引用：命中规则（小写归一）+ 单据要素作为查询，Top-3 条款（通道B：原文供意见引用）
   const types = hits.map(h => h.rule === "R8" ? "redline" : h.rule.toLowerCase());
-  const q = claim.claim_type + " " + hits.map(h => h.detail).join(" ");
-  let ragHits = rag.retrieve(q, { types, k: 3 });
+  const TYPE_ZH = { travel: "差旅 住宿 交通 标准", entertain: "业务招待 人均 名单", outsourcing: "外包 结算 供应商 单价", office: "办公 报销 科目" };
+  let q = claim.claim_type + " " + hits.map(h => h.detail).join(" ");
+  if (!hits.length) q = (TYPE_ZH[claim.claim_type] || "开支 报销 审核") + " " + claim.items.map(i => i.type).join(" "); // 干净单也接地：通过同样要有条款依据
+  let ragHits = hits.length ? rag.retrieve(q, { types, k: 3 }) : [];
   if (!ragHits.length) ragHits = rag.retrieve(q, { k: 3 });  // 类型过滤落空 → 全库语义兜底
   const fallback = hits.length ? rag.citeForAccount(hits.map(h => h.rule.toLowerCase()), 2) : [];
   const merged = [...ragHits, ...fallback]

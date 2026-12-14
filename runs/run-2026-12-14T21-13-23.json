@@ -1,0 +1,1978 @@
+{
+  "meta": {
+    "seed": 20261214,
+    "n": 60,
+    "kernel": "rules-r1-r8@v0.1",
+    "llm": "MOCK"
+  },
+  "report": {
+    "n": 60,
+    "planted": 30,
+    "clean": 30,
+    "detection_overall": "30/30（100.0%）",
+    "detection_by_type": {
+      "R2_TRAVEL": {
+        "planted": 5,
+        "fired": 5,
+        "actioned": 5
+      },
+      "R2_ENT": {
+        "planted": 4,
+        "fired": 4,
+        "actioned": 4
+      },
+      "R1": {
+        "planted": 4,
+        "fired": 4,
+        "actioned": 4
+      },
+      "R3": {
+        "planted": 2,
+        "fired": 2,
+        "actioned": 2
+      },
+      "R4": {
+        "planted": 3,
+        "fired": 3,
+        "actioned": 3
+      },
+      "R5": {
+        "planted": 3,
+        "fired": 3,
+        "actioned": 3
+      },
+      "R6": {
+        "planted": 3,
+        "fired": 3,
+        "actioned": 3
+      },
+      "R7": {
+        "planted": 2,
+        "fired": 2,
+        "actioned": 2
+      },
+      "R8_AMT": {
+        "planted": 2,
+        "fired": 2,
+        "actioned": 2
+      },
+      "R8_VEN": {
+        "planted": 2,
+        "fired": 2,
+        "actioned": 2
+      }
+    },
+    "false_positive": "0/30（0.0%）",
+    "false_positive_ids": [],
+    "redline_capture": "4/4",
+    "rag_recall_at3": "30/30（100.0%）",
+    "conflict_rate": 0,
+    "rules_latency_ms_per_claim": 0.1199
+  },
+  "claims": [
+    {
+      "claim_id": "CLM-0001",
+      "claim_type": "travel",
+      "amount_total": 1163,
+      "labels": {
+        "problems": [],
+        "expected_action": "auto_pass"
+      },
+      "rule_hits": [],
+      "rag_refs": [
+        "EXP-TRV-01",
+        "EXP-TRV-02",
+        "EXP-ENT-01"
+      ],
+      "final": {
+        "action": "auto_pass",
+        "owner": "AI 建议 + 人工抽查",
+        "conflict": false
+      },
+      "llm": {
+        "verdict": "pass_suggest",
+        "reasons": [],
+        "cited": [],
+        "source": "MOCK"
+      }
+    },
+    {
+      "claim_id": "CLM-0002",
+      "claim_type": "entertain",
+      "amount_total": 480,
+      "labels": {
+        "problems": [],
+        "expected_action": "auto_pass"
+      },
+      "rule_hits": [],
+      "rag_refs": [
+        "EXP-ENT-01"
+      ],
+      "final": {
+        "action": "auto_pass",
+        "owner": "AI 建议 + 人工抽查",
+        "conflict": false
+      },
+      "llm": {
+        "verdict": "pass_suggest",
+        "reasons": [],
+        "cited": [],
+        "source": "MOCK"
+      }
+    },
+    {
+      "claim_id": "CLM-0003",
+      "claim_type": "outsourcing",
+      "amount_total": 22138,
+      "labels": {
+        "problems": [],
+        "expected_action": "auto_pass"
+      },
+      "rule_hits": [],
+      "rag_refs": [
+        "EXP-OUT-02",
+        "EXP-OUT-01",
+        "EXP-LIM-03"
+      ],
+      "final": {
+        "action": "auto_pass",
+        "owner": "AI 建议 + 人工抽查",
+        "conflict": false
+      },
+      "llm": {
+        "verdict": "pass_suggest",
+        "reasons": [],
+        "cited": [],
+        "source": "MOCK"
+      }
+    },
+    {
+      "claim_id": "CLM-0004",
+      "claim_type": "office",
+      "amount_total": 442,
+      "labels": {
+        "problems": [],
+        "expected_action": "auto_pass"
+      },
+      "rule_hits": [],
+      "rag_refs": [
+        "EXP-ACC-01",
+        "EXP-GEN-02",
+        "EXP-INV-03"
+      ],
+      "final": {
+        "action": "auto_pass",
+        "owner": "AI 建议 + 人工抽查",
+        "conflict": false
+      },
+      "llm": {
+        "verdict": "pass_suggest",
+        "reasons": [],
+        "cited": [],
+        "source": "MOCK"
+      }
+    },
+    {
+      "claim_id": "CLM-0005",
+      "claim_type": "travel",
+      "amount_total": 1547,
+      "labels": {
+        "problems": [],
+        "expected_action": "auto_pass"
+      },
+      "rule_hits": [],
+      "rag_refs": [
+        "EXP-TRV-01",
+        "EXP-TRV-02",
+        "EXP-ENT-01"
+      ],
+      "final": {
+        "action": "auto_pass",
+        "owner": "AI 建议 + 人工抽查",
+        "conflict": false
+      },
+      "llm": {
+        "verdict": "pass_suggest",
+        "reasons": [],
+        "cited": [],
+        "source": "MOCK"
+      }
+    },
+    {
+      "claim_id": "CLM-0006",
+      "claim_type": "entertain",
+      "amount_total": 1048,
+      "labels": {
+        "problems": [],
+        "expected_action": "auto_pass"
+      },
+      "rule_hits": [],
+      "rag_refs": [
+        "EXP-ENT-01"
+      ],
+      "final": {
+        "action": "auto_pass",
+        "owner": "AI 建议 + 人工抽查",
+        "conflict": false
+      },
+      "llm": {
+        "verdict": "pass_suggest",
+        "reasons": [],
+        "cited": [],
+        "source": "MOCK"
+      }
+    },
+    {
+      "claim_id": "CLM-0007",
+      "claim_type": "outsourcing",
+      "amount_total": 39912,
+      "labels": {
+        "problems": [],
+        "expected_action": "auto_pass"
+      },
+      "rule_hits": [],
+      "rag_refs": [
+        "EXP-OUT-02",
+        "EXP-OUT-01",
+        "EXP-LIM-03"
+      ],
+      "final": {
+        "action": "auto_pass",
+        "owner": "AI 建议 + 人工抽查",
+        "conflict": false
+      },
+      "llm": {
+        "verdict": "pass_suggest",
+        "reasons": [],
+        "cited": [],
+        "source": "MOCK"
+      }
+    },
+    {
+      "claim_id": "CLM-0008",
+      "claim_type": "office",
+      "amount_total": 287,
+      "labels": {
+        "problems": [],
+        "expected_action": "auto_pass"
+      },
+      "rule_hits": [],
+      "rag_refs": [
+        "EXP-ACC-01",
+        "EXP-GEN-02",
+        "EXP-INV-03"
+      ],
+      "final": {
+        "action": "auto_pass",
+        "owner": "AI 建议 + 人工抽查",
+        "conflict": false
+      },
+      "llm": {
+        "verdict": "pass_suggest",
+        "reasons": [],
+        "cited": [],
+        "source": "MOCK"
+      }
+    },
+    {
+      "claim_id": "CLM-0009",
+      "claim_type": "travel",
+      "amount_total": 887,
+      "labels": {
+        "problems": [],
+        "expected_action": "auto_pass"
+      },
+      "rule_hits": [],
+      "rag_refs": [
+        "EXP-TRV-01",
+        "EXP-TRV-02",
+        "EXP-ENT-01"
+      ],
+      "final": {
+        "action": "auto_pass",
+        "owner": "AI 建议 + 人工抽查",
+        "conflict": false
+      },
+      "llm": {
+        "verdict": "pass_suggest",
+        "reasons": [],
+        "cited": [],
+        "source": "MOCK"
+      }
+    },
+    {
+      "claim_id": "CLM-0010",
+      "claim_type": "entertain",
+      "amount_total": 605,
+      "labels": {
+        "problems": [],
+        "expected_action": "auto_pass"
+      },
+      "rule_hits": [],
+      "rag_refs": [
+        "EXP-ENT-01"
+      ],
+      "final": {
+        "action": "auto_pass",
+        "owner": "AI 建议 + 人工抽查",
+        "conflict": false
+      },
+      "llm": {
+        "verdict": "pass_suggest",
+        "reasons": [],
+        "cited": [],
+        "source": "MOCK"
+      }
+    },
+    {
+      "claim_id": "CLM-0011",
+      "claim_type": "outsourcing",
+      "amount_total": 26390,
+      "labels": {
+        "problems": [],
+        "expected_action": "auto_pass"
+      },
+      "rule_hits": [],
+      "rag_refs": [
+        "EXP-OUT-02",
+        "EXP-OUT-01",
+        "EXP-LIM-03"
+      ],
+      "final": {
+        "action": "auto_pass",
+        "owner": "AI 建议 + 人工抽查",
+        "conflict": false
+      },
+      "llm": {
+        "verdict": "pass_suggest",
+        "reasons": [],
+        "cited": [],
+        "source": "MOCK"
+      }
+    },
+    {
+      "claim_id": "CLM-0012",
+      "claim_type": "office",
+      "amount_total": 510,
+      "labels": {
+        "problems": [],
+        "expected_action": "auto_pass"
+      },
+      "rule_hits": [],
+      "rag_refs": [
+        "EXP-ACC-01",
+        "EXP-GEN-02",
+        "EXP-INV-03"
+      ],
+      "final": {
+        "action": "auto_pass",
+        "owner": "AI 建议 + 人工抽查",
+        "conflict": false
+      },
+      "llm": {
+        "verdict": "pass_suggest",
+        "reasons": [],
+        "cited": [],
+        "source": "MOCK"
+      }
+    },
+    {
+      "claim_id": "CLM-0013",
+      "claim_type": "travel",
+      "amount_total": 1041,
+      "labels": {
+        "problems": [],
+        "expected_action": "auto_pass"
+      },
+      "rule_hits": [],
+      "rag_refs": [
+        "EXP-TRV-01",
+        "EXP-TRV-02",
+        "EXP-ENT-01"
+      ],
+      "final": {
+        "action": "auto_pass",
+        "owner": "AI 建议 + 人工抽查",
+        "conflict": false
+      },
+      "llm": {
+        "verdict": "pass_suggest",
+        "reasons": [],
+        "cited": [],
+        "source": "MOCK"
+      }
+    },
+    {
+      "claim_id": "CLM-0014",
+      "claim_type": "entertain",
+      "amount_total": 816,
+      "labels": {
+        "problems": [],
+        "expected_action": "auto_pass"
+      },
+      "rule_hits": [],
+      "rag_refs": [
+        "EXP-ENT-01"
+      ],
+      "final": {
+        "action": "auto_pass",
+        "owner": "AI 建议 + 人工抽查",
+        "conflict": false
+      },
+      "llm": {
+        "verdict": "pass_suggest",
+        "reasons": [],
+        "cited": [],
+        "source": "MOCK"
+      }
+    },
+    {
+      "claim_id": "CLM-0015",
+      "claim_type": "outsourcing",
+      "amount_total": 25182,
+      "labels": {
+        "problems": [],
+        "expected_action": "auto_pass"
+      },
+      "rule_hits": [],
+      "rag_refs": [
+        "EXP-OUT-02",
+        "EXP-OUT-01",
+        "EXP-LIM-03"
+      ],
+      "final": {
+        "action": "auto_pass",
+        "owner": "AI 建议 + 人工抽查",
+        "conflict": false
+      },
+      "llm": {
+        "verdict": "pass_suggest",
+        "reasons": [],
+        "cited": [],
+        "source": "MOCK"
+      }
+    },
+    {
+      "claim_id": "CLM-0016",
+      "claim_type": "office",
+      "amount_total": 497,
+      "labels": {
+        "problems": [],
+        "expected_action": "auto_pass"
+      },
+      "rule_hits": [],
+      "rag_refs": [
+        "EXP-ACC-01",
+        "EXP-GEN-02",
+        "EXP-INV-03"
+      ],
+      "final": {
+        "action": "auto_pass",
+        "owner": "AI 建议 + 人工抽查",
+        "conflict": false
+      },
+      "llm": {
+        "verdict": "pass_suggest",
+        "reasons": [],
+        "cited": [],
+        "source": "MOCK"
+      }
+    },
+    {
+      "claim_id": "CLM-0017",
+      "claim_type": "travel",
+      "amount_total": 1071,
+      "labels": {
+        "problems": [],
+        "expected_action": "auto_pass"
+      },
+      "rule_hits": [],
+      "rag_refs": [
+        "EXP-TRV-01",
+        "EXP-TRV-02",
+        "EXP-ENT-01"
+      ],
+      "final": {
+        "action": "auto_pass",
+        "owner": "AI 建议 + 人工抽查",
+        "conflict": false
+      },
+      "llm": {
+        "verdict": "pass_suggest",
+        "reasons": [],
+        "cited": [],
+        "source": "MOCK"
+      }
+    },
+    {
+      "claim_id": "CLM-0018",
+      "claim_type": "entertain",
+      "amount_total": 726,
+      "labels": {
+        "problems": [],
+        "expected_action": "auto_pass"
+      },
+      "rule_hits": [],
+      "rag_refs": [
+        "EXP-ENT-01"
+      ],
+      "final": {
+        "action": "auto_pass",
+        "owner": "AI 建议 + 人工抽查",
+        "conflict": false
+      },
+      "llm": {
+        "verdict": "pass_suggest",
+        "reasons": [],
+        "cited": [],
+        "source": "MOCK"
+      }
+    },
+    {
+      "claim_id": "CLM-0019",
+      "claim_type": "outsourcing",
+      "amount_total": 10387,
+      "labels": {
+        "problems": [],
+        "expected_action": "auto_pass"
+      },
+      "rule_hits": [],
+      "rag_refs": [
+        "EXP-OUT-02",
+        "EXP-OUT-01",
+        "EXP-LIM-03"
+      ],
+      "final": {
+        "action": "auto_pass",
+        "owner": "AI 建议 + 人工抽查",
+        "conflict": false
+      },
+      "llm": {
+        "verdict": "pass_suggest",
+        "reasons": [],
+        "cited": [],
+        "source": "MOCK"
+      }
+    },
+    {
+      "claim_id": "CLM-0020",
+      "claim_type": "office",
+      "amount_total": 113,
+      "labels": {
+        "problems": [],
+        "expected_action": "auto_pass"
+      },
+      "rule_hits": [],
+      "rag_refs": [
+        "EXP-ACC-01",
+        "EXP-GEN-02",
+        "EXP-INV-03"
+      ],
+      "final": {
+        "action": "auto_pass",
+        "owner": "AI 建议 + 人工抽查",
+        "conflict": false
+      },
+      "llm": {
+        "verdict": "pass_suggest",
+        "reasons": [],
+        "cited": [],
+        "source": "MOCK"
+      }
+    },
+    {
+      "claim_id": "CLM-0021",
+      "claim_type": "travel",
+      "amount_total": 949,
+      "labels": {
+        "problems": [],
+        "expected_action": "auto_pass"
+      },
+      "rule_hits": [],
+      "rag_refs": [
+        "EXP-TRV-01",
+        "EXP-TRV-02",
+        "EXP-ENT-01"
+      ],
+      "final": {
+        "action": "auto_pass",
+        "owner": "AI 建议 + 人工抽查",
+        "conflict": false
+      },
+      "llm": {
+        "verdict": "pass_suggest",
+        "reasons": [],
+        "cited": [],
+        "source": "MOCK"
+      }
+    },
+    {
+      "claim_id": "CLM-0022",
+      "claim_type": "entertain",
+      "amount_total": 692,
+      "labels": {
+        "problems": [],
+        "expected_action": "auto_pass"
+      },
+      "rule_hits": [],
+      "rag_refs": [
+        "EXP-ENT-01"
+      ],
+      "final": {
+        "action": "auto_pass",
+        "owner": "AI 建议 + 人工抽查",
+        "conflict": false
+      },
+      "llm": {
+        "verdict": "pass_suggest",
+        "reasons": [],
+        "cited": [],
+        "source": "MOCK"
+      }
+    },
+    {
+      "claim_id": "CLM-0023",
+      "claim_type": "outsourcing",
+      "amount_total": 4314,
+      "labels": {
+        "problems": [],
+        "expected_action": "auto_pass"
+      },
+      "rule_hits": [],
+      "rag_refs": [
+        "EXP-OUT-02",
+        "EXP-OUT-01",
+        "EXP-LIM-03"
+      ],
+      "final": {
+        "action": "auto_pass",
+        "owner": "AI 建议 + 人工抽查",
+        "conflict": false
+      },
+      "llm": {
+        "verdict": "pass_suggest",
+        "reasons": [],
+        "cited": [],
+        "source": "MOCK"
+      }
+    },
+    {
+      "claim_id": "CLM-0024",
+      "claim_type": "office",
+      "amount_total": 941,
+      "labels": {
+        "problems": [],
+        "expected_action": "auto_pass"
+      },
+      "rule_hits": [],
+      "rag_refs": [
+        "EXP-ACC-01",
+        "EXP-GEN-02",
+        "EXP-INV-03"
+      ],
+      "final": {
+        "action": "auto_pass",
+        "owner": "AI 建议 + 人工抽查",
+        "conflict": false
+      },
+      "llm": {
+        "verdict": "pass_suggest",
+        "reasons": [],
+        "cited": [],
+        "source": "MOCK"
+      }
+    },
+    {
+      "claim_id": "CLM-0025",
+      "claim_type": "travel",
+      "amount_total": 557,
+      "labels": {
+        "problems": [],
+        "expected_action": "auto_pass"
+      },
+      "rule_hits": [],
+      "rag_refs": [
+        "EXP-TRV-01",
+        "EXP-TRV-02",
+        "EXP-ENT-01"
+      ],
+      "final": {
+        "action": "auto_pass",
+        "owner": "AI 建议 + 人工抽查",
+        "conflict": false
+      },
+      "llm": {
+        "verdict": "pass_suggest",
+        "reasons": [],
+        "cited": [],
+        "source": "MOCK"
+      }
+    },
+    {
+      "claim_id": "CLM-0026",
+      "claim_type": "entertain",
+      "amount_total": 705,
+      "labels": {
+        "problems": [],
+        "expected_action": "auto_pass"
+      },
+      "rule_hits": [],
+      "rag_refs": [
+        "EXP-ENT-01"
+      ],
+      "final": {
+        "action": "auto_pass",
+        "owner": "AI 建议 + 人工抽查",
+        "conflict": false
+      },
+      "llm": {
+        "verdict": "pass_suggest",
+        "reasons": [],
+        "cited": [],
+        "source": "MOCK"
+      }
+    },
+    {
+      "claim_id": "CLM-0027",
+      "claim_type": "outsourcing",
+      "amount_total": 4961,
+      "labels": {
+        "problems": [],
+        "expected_action": "auto_pass"
+      },
+      "rule_hits": [],
+      "rag_refs": [
+        "EXP-OUT-02",
+        "EXP-OUT-01",
+        "EXP-LIM-03"
+      ],
+      "final": {
+        "action": "auto_pass",
+        "owner": "AI 建议 + 人工抽查",
+        "conflict": false
+      },
+      "llm": {
+        "verdict": "pass_suggest",
+        "reasons": [],
+        "cited": [],
+        "source": "MOCK"
+      }
+    },
+    {
+      "claim_id": "CLM-0028",
+      "claim_type": "office",
+      "amount_total": 441,
+      "labels": {
+        "problems": [],
+        "expected_action": "auto_pass"
+      },
+      "rule_hits": [],
+      "rag_refs": [
+        "EXP-ACC-01",
+        "EXP-GEN-02",
+        "EXP-INV-03"
+      ],
+      "final": {
+        "action": "auto_pass",
+        "owner": "AI 建议 + 人工抽查",
+        "conflict": false
+      },
+      "llm": {
+        "verdict": "pass_suggest",
+        "reasons": [],
+        "cited": [],
+        "source": "MOCK"
+      }
+    },
+    {
+      "claim_id": "CLM-0029",
+      "claim_type": "travel",
+      "amount_total": 1036,
+      "labels": {
+        "problems": [],
+        "expected_action": "auto_pass"
+      },
+      "rule_hits": [],
+      "rag_refs": [
+        "EXP-TRV-01",
+        "EXP-TRV-02",
+        "EXP-ENT-01"
+      ],
+      "final": {
+        "action": "auto_pass",
+        "owner": "AI 建议 + 人工抽查",
+        "conflict": false
+      },
+      "llm": {
+        "verdict": "pass_suggest",
+        "reasons": [],
+        "cited": [],
+        "source": "MOCK"
+      }
+    },
+    {
+      "claim_id": "CLM-0030",
+      "claim_type": "entertain",
+      "amount_total": 1192,
+      "labels": {
+        "problems": [],
+        "expected_action": "auto_pass"
+      },
+      "rule_hits": [],
+      "rag_refs": [
+        "EXP-ENT-01"
+      ],
+      "final": {
+        "action": "auto_pass",
+        "owner": "AI 建议 + 人工抽查",
+        "conflict": false
+      },
+      "llm": {
+        "verdict": "pass_suggest",
+        "reasons": [],
+        "cited": [],
+        "source": "MOCK"
+      }
+    },
+    {
+      "claim_id": "CLM-0031",
+      "claim_type": "travel",
+      "amount_total": 1282,
+      "labels": {
+        "problems": [
+          "R2_TRAVEL"
+        ],
+        "expected_action": "human_review",
+        "expected_clause": "EXP-TRV-01"
+      },
+      "rule_hits": [
+        {
+          "rule": "R2",
+          "clause_id": "EXP-TRV-01",
+          "detail": "住宿 641 元/晚 > 标准 500 元/晚（一线）"
+        }
+      ],
+      "rag_refs": [
+        "EXP-TRV-01",
+        "EXP-TRV-02",
+        "EXP-ENT-01"
+      ],
+      "final": {
+        "action": "human_review",
+        "owner": "人工复核",
+        "conflict": false
+      },
+      "llm": {
+        "verdict": "reject_suggest",
+        "reasons": [
+          "R2: 住宿 641 元/晚 > 标准 500 元/晚（一线）（依据 EXP-TRV-01）"
+        ],
+        "cited": [
+          "EXP-TRV-01"
+        ],
+        "source": "MOCK"
+      }
+    },
+    {
+      "claim_id": "CLM-0032",
+      "claim_type": "travel",
+      "amount_total": 1248,
+      "labels": {
+        "problems": [
+          "R2_TRAVEL"
+        ],
+        "expected_action": "human_review",
+        "expected_clause": "EXP-TRV-01"
+      },
+      "rule_hits": [
+        {
+          "rule": "R2",
+          "clause_id": "EXP-TRV-01",
+          "detail": "住宿 624 元/晚 > 标准 500 元/晚（一线）"
+        }
+      ],
+      "rag_refs": [
+        "EXP-TRV-01",
+        "EXP-TRV-02",
+        "EXP-ENT-01"
+      ],
+      "final": {
+        "action": "human_review",
+        "owner": "人工复核",
+        "conflict": false
+      },
+      "llm": {
+        "verdict": "reject_suggest",
+        "reasons": [
+          "R2: 住宿 624 元/晚 > 标准 500 元/晚（一线）（依据 EXP-TRV-01）"
+        ],
+        "cited": [
+          "EXP-TRV-01"
+        ],
+        "source": "MOCK"
+      }
+    },
+    {
+      "claim_id": "CLM-0033",
+      "claim_type": "travel",
+      "amount_total": 1204,
+      "labels": {
+        "problems": [
+          "R2_TRAVEL"
+        ],
+        "expected_action": "human_review",
+        "expected_clause": "EXP-TRV-01"
+      },
+      "rule_hits": [
+        {
+          "rule": "R2",
+          "clause_id": "EXP-TRV-01",
+          "detail": "住宿 602 元/晚 > 标准 500 元/晚（一线）"
+        }
+      ],
+      "rag_refs": [
+        "EXP-TRV-01",
+        "EXP-TRV-02",
+        "EXP-ENT-01"
+      ],
+      "final": {
+        "action": "human_review",
+        "owner": "人工复核",
+        "conflict": false
+      },
+      "llm": {
+        "verdict": "reject_suggest",
+        "reasons": [
+          "R2: 住宿 602 元/晚 > 标准 500 元/晚（一线）（依据 EXP-TRV-01）"
+        ],
+        "cited": [
+          "EXP-TRV-01"
+        ],
+        "source": "MOCK"
+      }
+    },
+    {
+      "claim_id": "CLM-0034",
+      "claim_type": "travel",
+      "amount_total": 1268,
+      "labels": {
+        "problems": [
+          "R2_TRAVEL"
+        ],
+        "expected_action": "human_review",
+        "expected_clause": "EXP-TRV-01"
+      },
+      "rule_hits": [
+        {
+          "rule": "R2",
+          "clause_id": "EXP-TRV-01",
+          "detail": "住宿 634 元/晚 > 标准 500 元/晚（一线）"
+        }
+      ],
+      "rag_refs": [
+        "EXP-TRV-01",
+        "EXP-TRV-02",
+        "EXP-ENT-01"
+      ],
+      "final": {
+        "action": "human_review",
+        "owner": "人工复核",
+        "conflict": false
+      },
+      "llm": {
+        "verdict": "reject_suggest",
+        "reasons": [
+          "R2: 住宿 634 元/晚 > 标准 500 元/晚（一线）（依据 EXP-TRV-01）"
+        ],
+        "cited": [
+          "EXP-TRV-01"
+        ],
+        "source": "MOCK"
+      }
+    },
+    {
+      "claim_id": "CLM-0035",
+      "claim_type": "travel",
+      "amount_total": 1204,
+      "labels": {
+        "problems": [
+          "R2_TRAVEL"
+        ],
+        "expected_action": "human_review",
+        "expected_clause": "EXP-TRV-01"
+      },
+      "rule_hits": [
+        {
+          "rule": "R2",
+          "clause_id": "EXP-TRV-01",
+          "detail": "住宿 602 元/晚 > 标准 500 元/晚（一线）"
+        }
+      ],
+      "rag_refs": [
+        "EXP-TRV-01",
+        "EXP-TRV-02",
+        "EXP-ENT-01"
+      ],
+      "final": {
+        "action": "human_review",
+        "owner": "人工复核",
+        "conflict": false
+      },
+      "llm": {
+        "verdict": "reject_suggest",
+        "reasons": [
+          "R2: 住宿 602 元/晚 > 标准 500 元/晚（一线）（依据 EXP-TRV-01）"
+        ],
+        "cited": [
+          "EXP-TRV-01"
+        ],
+        "source": "MOCK"
+      }
+    },
+    {
+      "claim_id": "CLM-0036",
+      "claim_type": "entertain",
+      "amount_total": 1800,
+      "labels": {
+        "problems": [
+          "R2_ENT"
+        ],
+        "expected_action": "human_review",
+        "expected_clause": "EXP-ENT-01"
+      },
+      "rule_hits": [
+        {
+          "rule": "R2",
+          "clause_id": "EXP-ENT-01",
+          "detail": "招待人均 314 元 > 标准 200 元"
+        }
+      ],
+      "rag_refs": [
+        "EXP-ENT-01",
+        "EXP-TRV-01",
+        "EXP-TRV-02"
+      ],
+      "final": {
+        "action": "human_review",
+        "owner": "人工复核",
+        "conflict": false
+      },
+      "llm": {
+        "verdict": "reject_suggest",
+        "reasons": [
+          "R2: 招待人均 314 元 > 标准 200 元（依据 EXP-ENT-01）"
+        ],
+        "cited": [
+          "EXP-ENT-01"
+        ],
+        "source": "MOCK"
+      }
+    },
+    {
+      "claim_id": "CLM-0037",
+      "claim_type": "entertain",
+      "amount_total": 1800,
+      "labels": {
+        "problems": [
+          "R2_ENT"
+        ],
+        "expected_action": "human_review",
+        "expected_clause": "EXP-ENT-01"
+      },
+      "rule_hits": [
+        {
+          "rule": "R2",
+          "clause_id": "EXP-ENT-01",
+          "detail": "招待人均 274 元 > 标准 200 元"
+        }
+      ],
+      "rag_refs": [
+        "EXP-ENT-01",
+        "EXP-TRV-01",
+        "EXP-TRV-02"
+      ],
+      "final": {
+        "action": "human_review",
+        "owner": "人工复核",
+        "conflict": false
+      },
+      "llm": {
+        "verdict": "reject_suggest",
+        "reasons": [
+          "R2: 招待人均 274 元 > 标准 200 元（依据 EXP-ENT-01）"
+        ],
+        "cited": [
+          "EXP-ENT-01"
+        ],
+        "source": "MOCK"
+      }
+    },
+    {
+      "claim_id": "CLM-0038",
+      "claim_type": "entertain",
+      "amount_total": 680,
+      "labels": {
+        "problems": [
+          "R2_ENT"
+        ],
+        "expected_action": "human_review",
+        "expected_clause": "EXP-ENT-01"
+      },
+      "rule_hits": [
+        {
+          "rule": "R2",
+          "clause_id": "EXP-ENT-01",
+          "detail": "招待未附名单，按制度退回"
+        }
+      ],
+      "rag_refs": [
+        "EXP-ENT-01",
+        "EXP-TRV-02"
+      ],
+      "final": {
+        "action": "human_review",
+        "owner": "人工复核",
+        "conflict": false
+      },
+      "llm": {
+        "verdict": "reject_suggest",
+        "reasons": [
+          "R2: 招待未附名单，按制度退回（依据 EXP-ENT-01）"
+        ],
+        "cited": [
+          "EXP-ENT-01"
+        ],
+        "source": "MOCK"
+      }
+    },
+    {
+      "claim_id": "CLM-0039",
+      "claim_type": "entertain",
+      "amount_total": 510,
+      "labels": {
+        "problems": [
+          "R2_ENT"
+        ],
+        "expected_action": "human_review",
+        "expected_clause": "EXP-ENT-01"
+      },
+      "rule_hits": [
+        {
+          "rule": "R2",
+          "clause_id": "EXP-ENT-01",
+          "detail": "招待未附名单，按制度退回"
+        }
+      ],
+      "rag_refs": [
+        "EXP-ENT-01",
+        "EXP-TRV-02"
+      ],
+      "final": {
+        "action": "human_review",
+        "owner": "人工复核",
+        "conflict": false
+      },
+      "llm": {
+        "verdict": "reject_suggest",
+        "reasons": [
+          "R2: 招待未附名单，按制度退回（依据 EXP-ENT-01）"
+        ],
+        "cited": [
+          "EXP-ENT-01"
+        ],
+        "source": "MOCK"
+      }
+    },
+    {
+      "claim_id": "CLM-0040",
+      "claim_type": "office",
+      "amount_total": 751,
+      "labels": {
+        "problems": [
+          "R1"
+        ],
+        "expected_action": "human_review",
+        "expected_clause": "EXP-INV-01"
+      },
+      "rule_hits": [
+        {
+          "rule": "R1",
+          "clause_id": "EXP-INV-01",
+          "detail": "INV1001204 购方信息与公司登记不符"
+        }
+      ],
+      "rag_refs": [
+        "EXP-INV-01"
+      ],
+      "final": {
+        "action": "human_review",
+        "owner": "人工复核",
+        "conflict": false
+      },
+      "llm": {
+        "verdict": "reject_suggest",
+        "reasons": [
+          "R1: INV1001204 购方信息与公司登记不符（依据 EXP-INV-01）"
+        ],
+        "cited": [
+          "EXP-INV-01"
+        ],
+        "source": "MOCK"
+      }
+    },
+    {
+      "claim_id": "CLM-0041",
+      "claim_type": "office",
+      "amount_total": 433,
+      "labels": {
+        "problems": [
+          "R1"
+        ],
+        "expected_action": "human_review",
+        "expected_clause": "EXP-INV-01"
+      },
+      "rule_hits": [
+        {
+          "rule": "R1",
+          "clause_id": "EXP-INV-01",
+          "detail": "INV1001233 购方信息与公司登记不符"
+        }
+      ],
+      "rag_refs": [
+        "EXP-INV-01"
+      ],
+      "final": {
+        "action": "human_review",
+        "owner": "人工复核",
+        "conflict": false
+      },
+      "llm": {
+        "verdict": "reject_suggest",
+        "reasons": [
+          "R1: INV1001233 购方信息与公司登记不符（依据 EXP-INV-01）"
+        ],
+        "cited": [
+          "EXP-INV-01"
+        ],
+        "source": "MOCK"
+      }
+    },
+    {
+      "claim_id": "CLM-0042",
+      "claim_type": "office",
+      "amount_total": 231,
+      "labels": {
+        "problems": [
+          "R1"
+        ],
+        "expected_action": "human_review",
+        "expected_clause": "EXP-INV-01"
+      },
+      "rule_hits": [
+        {
+          "rule": "R1",
+          "clause_id": "EXP-INV-01",
+          "detail": "INV1001270 购方信息与公司登记不符"
+        }
+      ],
+      "rag_refs": [
+        "EXP-INV-01"
+      ],
+      "final": {
+        "action": "human_review",
+        "owner": "人工复核",
+        "conflict": false
+      },
+      "llm": {
+        "verdict": "reject_suggest",
+        "reasons": [
+          "R1: INV1001270 购方信息与公司登记不符（依据 EXP-INV-01）"
+        ],
+        "cited": [
+          "EXP-INV-01"
+        ],
+        "source": "MOCK"
+      }
+    },
+    {
+      "claim_id": "CLM-0043",
+      "claim_type": "office",
+      "amount_total": 928,
+      "labels": {
+        "problems": [
+          "R1"
+        ],
+        "expected_action": "human_review",
+        "expected_clause": "EXP-INV-01"
+      },
+      "rule_hits": [
+        {
+          "rule": "R1",
+          "clause_id": "EXP-INV-01",
+          "detail": "INV1001277 购方信息与公司登记不符"
+        }
+      ],
+      "rag_refs": [
+        "EXP-INV-01"
+      ],
+      "final": {
+        "action": "human_review",
+        "owner": "人工复核",
+        "conflict": false
+      },
+      "llm": {
+        "verdict": "reject_suggest",
+        "reasons": [
+          "R1: INV1001277 购方信息与公司登记不符（依据 EXP-INV-01）"
+        ],
+        "cited": [
+          "EXP-INV-01"
+        ],
+        "source": "MOCK"
+      }
+    },
+    {
+      "claim_id": "CLM-0044",
+      "claim_type": "travel",
+      "amount_total": 254,
+      "labels": {
+        "problems": [
+          "R3"
+        ],
+        "expected_action": "human_review",
+        "expected_clause": "EXP-INV-02"
+      },
+      "rule_hits": [
+        {
+          "rule": "R3",
+          "clause_id": "EXP-INV-02",
+          "detail": "存在连号发票，疑似拆分报销"
+        }
+      ],
+      "rag_refs": [
+        "EXP-INV-02"
+      ],
+      "final": {
+        "action": "human_review",
+        "owner": "人工复核",
+        "conflict": false
+      },
+      "llm": {
+        "verdict": "reject_suggest",
+        "reasons": [
+          "R3: 存在连号发票，疑似拆分报销（依据 EXP-INV-02）"
+        ],
+        "cited": [
+          "EXP-INV-02"
+        ],
+        "source": "MOCK"
+      }
+    },
+    {
+      "claim_id": "CLM-0045",
+      "claim_type": "travel",
+      "amount_total": 356,
+      "labels": {
+        "problems": [
+          "R3"
+        ],
+        "expected_action": "human_review",
+        "expected_clause": "EXP-INV-02"
+      },
+      "rule_hits": [
+        {
+          "rule": "R3",
+          "clause_id": "EXP-INV-02",
+          "detail": "存在连号发票，疑似拆分报销"
+        }
+      ],
+      "rag_refs": [
+        "EXP-INV-02"
+      ],
+      "final": {
+        "action": "human_review",
+        "owner": "人工复核",
+        "conflict": false
+      },
+      "llm": {
+        "verdict": "reject_suggest",
+        "reasons": [
+          "R3: 存在连号发票，疑似拆分报销（依据 EXP-INV-02）"
+        ],
+        "cited": [
+          "EXP-INV-02"
+        ],
+        "source": "MOCK"
+      }
+    },
+    {
+      "claim_id": "CLM-0046",
+      "claim_type": "office",
+      "amount_total": 417,
+      "labels": {
+        "problems": [
+          "R4"
+        ],
+        "expected_action": "human_review",
+        "expected_clause": "EXP-INV-03"
+      },
+      "rule_hits": [
+        {
+          "rule": "R4",
+          "clause_id": "EXP-INV-03",
+          "detail": "发票 INV1000490 已在 CLM-0016 报销"
+        }
+      ],
+      "rag_refs": [
+        "EXP-INV-03"
+      ],
+      "final": {
+        "action": "human_review",
+        "owner": "人工复核",
+        "conflict": false
+      },
+      "llm": {
+        "verdict": "reject_suggest",
+        "reasons": [
+          "R4: 发票 INV1000490 已在 CLM-0016 报销（依据 EXP-INV-03）"
+        ],
+        "cited": [
+          "EXP-INV-03"
+        ],
+        "source": "MOCK"
+      }
+    },
+    {
+      "claim_id": "CLM-0047",
+      "claim_type": "office",
+      "amount_total": 389,
+      "labels": {
+        "problems": [
+          "R4"
+        ],
+        "expected_action": "human_review",
+        "expected_clause": "EXP-INV-03"
+      },
+      "rule_hits": [
+        {
+          "rule": "R4",
+          "clause_id": "EXP-INV-03",
+          "detail": "发票 INV1000339 已在 CLM-0011 报销"
+        }
+      ],
+      "rag_refs": [
+        "EXP-INV-03"
+      ],
+      "final": {
+        "action": "human_review",
+        "owner": "人工复核",
+        "conflict": false
+      },
+      "llm": {
+        "verdict": "reject_suggest",
+        "reasons": [
+          "R4: 发票 INV1000339 已在 CLM-0011 报销（依据 EXP-INV-03）"
+        ],
+        "cited": [
+          "EXP-INV-03"
+        ],
+        "source": "MOCK"
+      }
+    },
+    {
+      "claim_id": "CLM-0048",
+      "claim_type": "office",
+      "amount_total": 397,
+      "labels": {
+        "problems": [
+          "R4"
+        ],
+        "expected_action": "human_review",
+        "expected_clause": "EXP-INV-03"
+      },
+      "rule_hits": [
+        {
+          "rule": "R4",
+          "clause_id": "EXP-INV-03",
+          "detail": "发票 INV1000682 已在 CLM-0022 报销"
+        }
+      ],
+      "rag_refs": [
+        "EXP-INV-03"
+      ],
+      "final": {
+        "action": "human_review",
+        "owner": "人工复核",
+        "conflict": false
+      },
+      "llm": {
+        "verdict": "reject_suggest",
+        "reasons": [
+          "R4: 发票 INV1000682 已在 CLM-0022 报销（依据 EXP-INV-03）"
+        ],
+        "cited": [
+          "EXP-INV-03"
+        ],
+        "source": "MOCK"
+      }
+    },
+    {
+      "claim_id": "CLM-0049",
+      "claim_type": "outsourcing",
+      "amount_total": 22138,
+      "labels": {
+        "problems": [
+          "R5"
+        ],
+        "expected_action": "human_review",
+        "expected_clause": "EXP-OUT-01"
+      },
+      "rule_hits": [
+        {
+          "rule": "R5",
+          "clause_id": "EXP-OUT-01",
+          "detail": "供应商 云途数据服务 同金额同期间已在项目 PRJ-C 结算"
+        }
+      ],
+      "rag_refs": [
+        "EXP-OUT-01",
+        "EXP-OUT-02",
+        "EXP-CHN-01"
+      ],
+      "final": {
+        "action": "human_review",
+        "owner": "人工复核",
+        "conflict": false
+      },
+      "llm": {
+        "verdict": "reject_suggest",
+        "reasons": [
+          "R5: 供应商 云途数据服务 同金额同期间已在项目 PRJ-C 结算（依据 EXP-OUT-01）"
+        ],
+        "cited": [
+          "EXP-OUT-01"
+        ],
+        "source": "MOCK"
+      }
+    },
+    {
+      "claim_id": "CLM-0050",
+      "claim_type": "outsourcing",
+      "amount_total": 39912,
+      "labels": {
+        "problems": [
+          "R5"
+        ],
+        "expected_action": "human_review",
+        "expected_clause": "EXP-OUT-01"
+      },
+      "rule_hits": [
+        {
+          "rule": "R5",
+          "clause_id": "EXP-OUT-01",
+          "detail": "供应商 启明软件服务 同金额同期间已在项目 PRJ-A 结算"
+        }
+      ],
+      "rag_refs": [
+        "EXP-OUT-01",
+        "EXP-OUT-02",
+        "EXP-CHN-01"
+      ],
+      "final": {
+        "action": "human_review",
+        "owner": "人工复核",
+        "conflict": false
+      },
+      "llm": {
+        "verdict": "reject_suggest",
+        "reasons": [
+          "R5: 供应商 启明软件服务 同金额同期间已在项目 PRJ-A 结算（依据 EXP-OUT-01）"
+        ],
+        "cited": [
+          "EXP-OUT-01"
+        ],
+        "source": "MOCK"
+      }
+    },
+    {
+      "claim_id": "CLM-0051",
+      "claim_type": "outsourcing",
+      "amount_total": 26390,
+      "labels": {
+        "problems": [
+          "R5"
+        ],
+        "expected_action": "human_review",
+        "expected_clause": "EXP-OUT-01"
+      },
+      "rule_hits": [
+        {
+          "rule": "R5",
+          "clause_id": "EXP-OUT-01",
+          "detail": "供应商 百川测试服务 同金额同期间已在项目 PRJ-B 结算"
+        }
+      ],
+      "rag_refs": [
+        "EXP-OUT-01",
+        "EXP-OUT-02",
+        "EXP-CHN-01"
+      ],
+      "final": {
+        "action": "human_review",
+        "owner": "人工复核",
+        "conflict": false
+      },
+      "llm": {
+        "verdict": "reject_suggest",
+        "reasons": [
+          "R5: 供应商 百川测试服务 同金额同期间已在项目 PRJ-B 结算（依据 EXP-OUT-01）"
+        ],
+        "cited": [
+          "EXP-OUT-01"
+        ],
+        "source": "MOCK"
+      }
+    },
+    {
+      "claim_id": "CLM-0052",
+      "claim_type": "travel",
+      "amount_total": 377,
+      "labels": {
+        "problems": [
+          "R6"
+        ],
+        "expected_action": "human_review",
+        "expected_clause": "EXP-GEN-01"
+      },
+      "rule_hits": [
+        {
+          "rule": "R6",
+          "clause_id": "EXP-GEN-01",
+          "detail": "开票日 2026-12-26 晚于提交日 2026-12-23"
+        }
+      ],
+      "rag_refs": [
+        "EXP-GEN-01"
+      ],
+      "final": {
+        "action": "human_review",
+        "owner": "人工复核",
+        "conflict": false
+      },
+      "llm": {
+        "verdict": "reject_suggest",
+        "reasons": [
+          "R6: 开票日 2026-12-26 晚于提交日 2026-12-23（依据 EXP-GEN-01）"
+        ],
+        "cited": [
+          "EXP-GEN-01"
+        ],
+        "source": "MOCK"
+      }
+    },
+    {
+      "claim_id": "CLM-0053",
+      "claim_type": "travel",
+      "amount_total": 430,
+      "labels": {
+        "problems": [
+          "R6"
+        ],
+        "expected_action": "human_review",
+        "expected_clause": "EXP-GEN-01"
+      },
+      "rule_hits": [
+        {
+          "rule": "R6",
+          "clause_id": "EXP-GEN-01",
+          "detail": "开票日 2026-12-27 晚于提交日 2026-12-24"
+        }
+      ],
+      "rag_refs": [
+        "EXP-GEN-01"
+      ],
+      "final": {
+        "action": "human_review",
+        "owner": "人工复核",
+        "conflict": false
+      },
+      "llm": {
+        "verdict": "reject_suggest",
+        "reasons": [
+          "R6: 开票日 2026-12-27 晚于提交日 2026-12-24（依据 EXP-GEN-01）"
+        ],
+        "cited": [
+          "EXP-GEN-01"
+        ],
+        "source": "MOCK"
+      }
+    },
+    {
+      "claim_id": "CLM-0054",
+      "claim_type": "travel",
+      "amount_total": 484,
+      "labels": {
+        "problems": [
+          "R6"
+        ],
+        "expected_action": "human_review",
+        "expected_clause": "EXP-GEN-01"
+      },
+      "rule_hits": [
+        {
+          "rule": "R6",
+          "clause_id": "EXP-GEN-01",
+          "detail": "开票日 2026-12-28 晚于提交日 2026-12-25"
+        }
+      ],
+      "rag_refs": [
+        "EXP-GEN-01"
+      ],
+      "final": {
+        "action": "human_review",
+        "owner": "人工复核",
+        "conflict": false
+      },
+      "llm": {
+        "verdict": "reject_suggest",
+        "reasons": [
+          "R6: 开票日 2026-12-28 晚于提交日 2026-12-25（依据 EXP-GEN-01）"
+        ],
+        "cited": [
+          "EXP-GEN-01"
+        ],
+        "source": "MOCK"
+      }
+    },
+    {
+      "claim_id": "CLM-0055",
+      "claim_type": "office",
+      "amount_total": 207,
+      "labels": {
+        "problems": [
+          "R7"
+        ],
+        "expected_action": "human_review",
+        "expected_clause": "EXP-ACC-01"
+      },
+      "rule_hits": [
+        {
+          "rule": "R7",
+          "clause_id": "EXP-ACC-01",
+          "detail": "taxi 票据不得列入 office 科目"
+        }
+      ],
+      "rag_refs": [
+        "EXP-ACC-01"
+      ],
+      "final": {
+        "action": "human_review",
+        "owner": "人工复核",
+        "conflict": false
+      },
+      "llm": {
+        "verdict": "reject_suggest",
+        "reasons": [
+          "R7: taxi 票据不得列入 office 科目（依据 EXP-ACC-01）"
+        ],
+        "cited": [
+          "EXP-ACC-01"
+        ],
+        "source": "MOCK"
+      }
+    },
+    {
+      "claim_id": "CLM-0056",
+      "claim_type": "office",
+      "amount_total": 126,
+      "labels": {
+        "problems": [
+          "R7"
+        ],
+        "expected_action": "human_review",
+        "expected_clause": "EXP-ACC-01"
+      },
+      "rule_hits": [
+        {
+          "rule": "R7",
+          "clause_id": "EXP-ACC-01",
+          "detail": "taxi 票据不得列入 office 科目"
+        }
+      ],
+      "rag_refs": [
+        "EXP-ACC-01"
+      ],
+      "final": {
+        "action": "human_review",
+        "owner": "人工复核",
+        "conflict": false
+      },
+      "llm": {
+        "verdict": "reject_suggest",
+        "reasons": [
+          "R7: taxi 票据不得列入 office 科目（依据 EXP-ACC-01）"
+        ],
+        "cited": [
+          "EXP-ACC-01"
+        ],
+        "source": "MOCK"
+      }
+    },
+    {
+      "claim_id": "CLM-0057",
+      "claim_type": "outsourcing",
+      "amount_total": 62494,
+      "labels": {
+        "problems": [
+          "R8_AMT"
+        ],
+        "expected_action": "human_special",
+        "expected_clause": "EXP-LIM-02"
+      },
+      "rule_hits": [
+        {
+          "rule": "R8",
+          "clause_id": "EXP-LIM-02",
+          "detail": "单笔 62494 元 ≥ 50000 元，强制人工专审"
+        }
+      ],
+      "rag_refs": [
+        "EXP-LIM-02",
+        "EXP-LIM-04",
+        "EXP-LIM-01"
+      ],
+      "final": {
+        "action": "human_special",
+        "owner": "强制人工专审",
+        "conflict": false
+      },
+      "llm": {
+        "verdict": "reject_suggest",
+        "reasons": [
+          "R8: 单笔 62494 元 ≥ 50000 元，强制人工专审（依据 EXP-LIM-02）"
+        ],
+        "cited": [
+          "EXP-LIM-02"
+        ],
+        "source": "MOCK"
+      }
+    },
+    {
+      "claim_id": "CLM-0058",
+      "claim_type": "outsourcing",
+      "amount_total": 53980,
+      "labels": {
+        "problems": [
+          "R8_AMT"
+        ],
+        "expected_action": "human_special",
+        "expected_clause": "EXP-LIM-02"
+      },
+      "rule_hits": [
+        {
+          "rule": "R8",
+          "clause_id": "EXP-LIM-02",
+          "detail": "单笔 53980 元 ≥ 50000 元，强制人工专审"
+        }
+      ],
+      "rag_refs": [
+        "EXP-LIM-02",
+        "EXP-LIM-04",
+        "EXP-LIM-01"
+      ],
+      "final": {
+        "action": "human_special",
+        "owner": "强制人工专审",
+        "conflict": false
+      },
+      "llm": {
+        "verdict": "reject_suggest",
+        "reasons": [
+          "R8: 单笔 53980 元 ≥ 50000 元，强制人工专审（依据 EXP-LIM-02）"
+        ],
+        "cited": [
+          "EXP-LIM-02"
+        ],
+        "source": "MOCK"
+      }
+    },
+    {
+      "claim_id": "CLM-0059",
+      "claim_type": "outsourcing",
+      "amount_total": 8224,
+      "labels": {
+        "problems": [
+          "R8_VEN"
+        ],
+        "expected_action": "human_special",
+        "expected_clause": "EXP-LIM-03"
+      },
+      "rule_hits": [
+        {
+          "rule": "R8",
+          "clause_id": "EXP-LIM-03",
+          "detail": "存在清单外新供应商，首笔强制人工审核"
+        }
+      ],
+      "rag_refs": [
+        "EXP-LIM-03",
+        "EXP-LIM-04",
+        "EXP-LIM-02"
+      ],
+      "final": {
+        "action": "human_special",
+        "owner": "强制人工专审",
+        "conflict": false
+      },
+      "llm": {
+        "verdict": "reject_suggest",
+        "reasons": [
+          "R8: 存在清单外新供应商，首笔强制人工审核（依据 EXP-LIM-03）"
+        ],
+        "cited": [
+          "EXP-LIM-03"
+        ],
+        "source": "MOCK"
+      }
+    },
+    {
+      "claim_id": "CLM-0060",
+      "claim_type": "outsourcing",
+      "amount_total": 27831,
+      "labels": {
+        "problems": [
+          "R8_VEN"
+        ],
+        "expected_action": "human_special",
+        "expected_clause": "EXP-LIM-03"
+      },
+      "rule_hits": [
+        {
+          "rule": "R8",
+          "clause_id": "EXP-LIM-03",
+          "detail": "存在清单外新供应商，首笔强制人工审核"
+        }
+      ],
+      "rag_refs": [
+        "EXP-LIM-03",
+        "EXP-LIM-04",
+        "EXP-LIM-02"
+      ],
+      "final": {
+        "action": "human_special",
+        "owner": "强制人工专审",
+        "conflict": false
+      },
+      "llm": {
+        "verdict": "reject_suggest",
+        "reasons": [
+          "R8: 存在清单外新供应商，首笔强制人工审核（依据 EXP-LIM-03）"
+        ],
+        "cited": [
+          "EXP-LIM-03"
+        ],
+        "source": "MOCK"
+      }
+    }
+  ]
+}

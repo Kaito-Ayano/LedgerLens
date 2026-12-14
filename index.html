@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LedgerLens · 内审 Skill 库（开支审核自动化原型）</title>
+<style>
+  body { font-family: "Microsoft YaHei", system-ui, sans-serif; margin: 0; background: #f5f7fa; color: #22303f; }
+  header { background: #16324f; color: #fff; padding: 22px; }
+  header h1 { margin: 0 0 6px; font-size: 22px; }
+  header .sub { font-size: 13px; color: #b9c9d8; }
+  header a { color: #8fd3c7; }
+  .wrap { max-width: 1080px; margin: 18px auto; padding: 0 16px; }
+  .card { background: #fff; border-radius: 10px; padding: 16px 18px; box-shadow: 0 1px 4px rgba(22,50,79,.08); margin-bottom: 16px; }
+  .card h3 { margin: 0 0 10px; font-size: 15px; color: #16324f; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 4px; }
+  .kpi { background: #fff; border-radius: 10px; padding: 14px; text-align: center; box-shadow: 0 1px 4px rgba(22,50,79,.08); }
+  .kpi .value { font-size: 24px; font-weight: 700; color: #16324f; }
+  .kpi .value.green { color: #4f8b2b; }
+  .kpi .label { font-size: 12px; color: #6b7a8c; margin-top: 4px; }
+  .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .skill { border: 1px solid #e3eaf1; border-radius: 10px; padding: 14px; }
+  .skill h4 { margin: 0 0 6px; font-size: 14px; color: #16324f; }
+  .skill p { margin: 0; font-size: 12.5px; line-height: 1.7; color: #5a6b7b; }
+  .skill a { color: #0E7C7B; font-weight: 600; text-decoration: none; }
+  ul.flow { margin: 6px 0 0; padding-left: 18px; font-size: 12.5px; color: #5a6b7b; line-height: 1.9; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; }
+  td, th { border-bottom: 1px solid #eef2f6; padding: 6px 8px; text-align: left; }
+  .muted { font-size: 12px; color: #6b7a8c; }
+  a.btn { display: inline-block; background: #16324f; color: #fff; padding: 8px 16px; border-radius: 18px; text-decoration: none; font-size: 13px; margin-right: 8px; }
+  a.btn.ghost { background: #fff; color: #16324f; border: 1px solid #c6d2dd; }
+  footer { text-align: center; font-size: 12px; color: #6b7a8c; padding: 16px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>LedgerLens · 内审 Skill 库</h1>
+  <div class="sub">开支审核自动化原型：S1 自动执审 ｜ S2 供应商红线预检 ｜ S3 审核报告生成 —— 规则引擎是主闸门，AI 只出意见，人工签批结论</div>
+  <div class="sub" style="margin-top:6px">GitHub：<a href="https://github.com/Kaito-Ayano/LedgerLens">github.com/Kaito-Ayano/LedgerLens</a> ｜ 全部数据为种子固定合成数据，可复现（seed=20261214）</div>
+</header>
+<div class="wrap">
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="value green">30/30</div><div class="label">问题检出率（十类植入问题）</div></div>
+    <div class="kpi"><div class="value green">0/30</div><div class="label">误报率（干净单据）</div></div>
+    <div class="kpi"><div class="value">4/4</div><div class="label">红线捕获 → 强制人工专审</div></div>
+    <div class="kpi"><div class="value green">100%</div><div class="label">RAG recall@3（期望条款进 Top-3）</div></div>
+  </div>
+
+  <div class="card">
+    <h3>三个 Skill</h3>
+    <div class="skills">
+      <div class="skill">
+        <h4>S1 · 自动执审</h4>
+        <p>结构化报销单 → 确定性规则引擎（R1–R8，参数来自制度条款包）→ 条款检索引用（通道A参数定标 / 通道B原文引用）→ 融合处置：红线转专审、命中转复核、无命中建议通过。<br><br>入口：<b>node run.js</b>（MOCK）｜ <b>node run.js --live</b>（真实 LLM 意见层）</p>
+      </div>
+      <div class="skill">
+        <h4>S2 · 供应商红线预检</h4>
+        <p>供应商名 → 注册库/股权穿透结构核验 → 识别清单外新供应商（EXP-LIM-03）与关联方交易（EXP-LIM-04，法人/股东为本公司内部人）→ 强制人工。<br><br>入口：<a href="s2/vendor_graph.html">vendor_graph.html（股权穿透图谱可视化）</a></p>
+      </div>
+      <div class="skill">
+        <h4>S3 · 审核报告生成</h4>
+        <p>审计轨迹 JSON → 按规则聚类的发现汇总、红线专审队列、复核队列、条款引用统计 → 报告草稿（人工定稿制）。<br><br>入口：<b>node s3/report_gen.js</b></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>流水线</h3>
+    <ul class="flow">
+      <li><b>forge</b> 合成数据发生器：60 张报销单（30 植入 / 30 干净），问题样本与 ground truth 标注同步生成；</li>
+      <li><b>rules</b> 确定性规则引擎 R1–R8：参数全部来自制度条款包（条款参数化 = 单一事实源）；</li>
+      <li><b>knowledge</b> 条款检索（RAG）：BM25-lite + 类型过滤，混合通道——参数进规则、原文进引用；</li>
+      <li><b>judge</b> 融合与审计轨迹：红线强制专审、冲突样本入库；</li>
+      <li><b>eval</b> ground truth 自动裁判：检出率 / 误报率 / recall@3 / 时延，一键出报告。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>证据链</h3>
+    <table>
+      <tr><th>证据</th><th>说明</th></tr>
+      <tr><td><a href="docs/evidence/qianfan_hit_test_20261215.png">千帆命中测试截图</a></td><td>云端知识库检索：TOP1 = EXP-TRV-01《差旅住宿费标准》（Score 0.7/1），8 条召回 / 772 tokens</td></tr>
+      <tr><td><a href="docs/evidence/qianfan_chunks_20261215.json">云端切片存档 JSON</a></td><td>24 条原文切片（1 文档头 + 23 条款）逐条存档，条款粒度可引用</td></tr>
+      <tr><td><a href="docs/LedgerLens原型验证报告.md">原型验证报告（Markdown）</a></td><td>四项指标 + 责任架构 + 游戏行业机制 + 90 天灰度路径</td></tr>
+      <tr><td>审计轨迹 runs/run-*.json</td><td>60 条意见链逐条可回放（含条款原文与模型版本）</td></tr>
+      <tr><td><a href="s2/vendor_graph.html">S2 股权穿透图谱</a></td><td>关联方红线案例：法人/股东 = 本公司董事 → 强制人工专审</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>演示视频（90 秒）</h3>
+    <p class="muted">分镜脚本见 docs/demo_90s_script.md；录制完成后本卡片替换为视频播放。</p>
+    <a class="btn" href="https://github.com/Kaito-Ayano/LedgerLens">GitHub 仓库</a>
+    <a class="btn ghost" href="docs/qianfan_checklist.md">千帆接入清单</a>
+  </div>
+
+</div>
+<footer>合成演示数据，非真实数据 ｜ MIT © Kaito-Ayano ｜ LedgerLens</footer>
+</body>
+</html>
