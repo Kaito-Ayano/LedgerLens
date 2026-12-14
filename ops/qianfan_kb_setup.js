@@ -131,9 +131,15 @@ async function main() {
   }
   if (!kb.id) throw new Error("未取得 knowledgeBaseId：" + JSON.stringify(kb).slice(0, 300));
 
-  console.log("[2/4] 上传《制度条款库.md》");
-  const up = await uploadDoc(headers, kb.id, DOC_PATH);
-  console.log("  documentId=" + (up.documentId || "?"));
+  console.log("[2/4] 上传《制度条款库.md》（幂等：已存在则跳过）");
+  const existing = await describeDocs(headers, kb.id);
+  const already = (existing.data || []).find(d => d.name === "制度条款库.md");
+  if (already) {
+    console.log("  文档已存在（状态 " + already.status + "），跳过上传");
+  } else {
+    const up = await uploadDoc(headers, kb.id, DOC_PATH);
+    console.log("  documentId=" + (up.documentId || "?"));
+  }
 
   console.log("[3/4] 轮询解析状态");
   await pollReady(headers, kb.id, 90);

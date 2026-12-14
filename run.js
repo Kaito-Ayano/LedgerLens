@@ -18,9 +18,9 @@ async function main() {
   let provider = null;
   let llmTag = "MOCK";
   if (live) {
-    const { createOpinionProvider } = require("./ops/deepseek_adapter.js");
+    const { createOpinionProvider } = require("./ops/llm_adapter.js");
     provider = createOpinionProvider(); // 缺 key 立即失败
-    llmTag = "deepseek-v4-pro(live)";
+    llmTag = "live";
   }
 
   const dataset = forge();
@@ -50,7 +50,7 @@ async function main() {
   const outFile = path.join(__dirname, "runs", `run-${stamp}.json`);
   fs.mkdirSync(path.dirname(outFile), { recursive: true });
   fs.writeFileSync(outFile, JSON.stringify({
-    meta: { seed: 20261214, n: claims.length, kernel: "rules-r1-r8@v0.1", llm: llmTag },
+    meta: { seed: 20261214, n: claims.length, kernel: "rules-r1-r8@v0.1", llm: provider ? provider.describe() : llmTag },
     report,
     claims: claims.map(c => ({
       claim_id: c.claim_id, claim_type: c.claim_type, amount_total: c.amount_total,
