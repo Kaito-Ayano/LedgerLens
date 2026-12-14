@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this software or its evaluation results, please cite it using the metadata below."
+type: software
+title: "LedgerLens: 开支审核自动化原型（内审 Skill 库）"
+abstract: "面向企业内审的开支审核原型。确定性规则引擎（R1–R8）为单一事实源：条款参数化后进入规则、条款原文进入引用；千帆 AppBuilder 知识库提供检索依据，模型只出意见，四条红线（EXP-LIM-01~04）永不自动通过，结论由人工签批。仓库含合成数据生成器（seed 固定）、ground-truth 自动裁判、审计轨迹回放与在线应用。"
+authors:
+  - family-names: "Ayano"
+    given-names: "Kaito"
+    orcid: "https://orcid.org/0009-0009-1863-7978"
+version: 1.0.0
+date-released: "2026-12-15"
+license: MIT
+repository-code: "https://github.com/Kaito-Ayano/LedgerLens"
+url: "https://kaito-ayano.github.io/LedgerLens/"
+keywords:
+  - internal audit
+  - expense audit
+  - retrieval-augmented generation
+  - AI governance
+  - audit trail
+  - 内审
+  - 开支审核
