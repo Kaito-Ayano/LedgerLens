@@ -1,0 +1,177 @@
+{
+  "exported_at": "2026-12-14T20:20:01.030Z",
+  "knowledge_base_id": "2c48da6e-5c90-4d3e-8f60-99564c2b0a88",
+  "document_id": "4933b6ef-f2c8-4577-8e91-df2cc577f5ad",
+  "document_name": "制度条款库.md",
+  "chunk_count": 24,
+  "chunks": [
+    {
+      "chunk_id": "c712cf99-56d1-4da0-9eef-d136c61f119d",
+      "type": "RAW",
+      "enabled": true,
+      "word_count": 79,
+      "content": "# LedgerLens 制度条款库（开支审核）\n\n> 供 AI 审核引用的条款原文与参数。版本 2026-12-14 ｜ 合成演示制度，非任何真实公司制度。"
+    },
+    {
+      "chunk_id": "8aa8340f-856f-4358-8786-7689a80e5c6d",
+      "type": "RAW",
+      "enabled": true,
+      "word_count": 156,
+      "content": "## EXP-TRV-01 《差旅住宿费标准》\n\n员工出差住宿费报销标准为一线城市每晚 500 元，超出部分原则上自理；因会议集中等特殊原因超标的，须附情况说明并经部门负责人事前认可。\n\n- 适用规则：r2、hotel\n- 参数 cap_per_night = 500\n- 参数 city_tier = \"一线\""
+    },
+    {
+      "chunk_id": "a948410f-da51-41db-83df-1935d5a80320",
+      "type": "RAW",
+      "enabled": true,
+      "word_count": 123,
+      "content": "## EXP-TRV-02 《差旅交通标准》\n\n员工出差乘坐高铁执行二等座标准、飞机执行经济舱标准；升舱部分不予报销，因身体原因或紧急公务升舱的须附说明。\n\n- 适用规则：r2、transport\n- 参数 class = \"高铁二等座/经济舱\""
+    },
+    {
+      "chunk_id": "70a8af67-5629-4648-ab77-d47919440622",
+      "type": "RAW",
+      "enabled": true,
+      "word_count": 157,
+      "content": "## EXP-ENT-01 《业务招待费标准》\n\n业务招待费按人均 200 元标准控制，且报销时必须附招待对象名单与事由；人均超标的须附专项审批，未附名单的一律退回。\n\n- 适用规则：r2、entertain\n- 参数 cap_per_person = 200\n- 参数 require_roster = true"
+    },
+    {
+      "chunk_id": "436e9a2e-1b6c-4a2d-8aee-724fb2b34261",
+      "type": "RAW",
+      "enabled": true,
+      "word_count": 138,
+      "content": "## EXP-INV-01 《发票抬头与税号校验》\n\n报销发票的购买方名称与纳税人识别号必须与公司登记信息完全一致，任何不一致的发票不得作为报销凭证。\n\n- 适用规则：r1、invoice\n- 参数 fields = [\"buyer_name\",\"buyer_tax_id\"]"
+    },
+    {
+      "chunk_id": "0a2a3638-c098-4043-a443-0c0117213af4",
+      "type": "RAW",
+      "enabled": true,
+      "word_count": 120,
+      "content": "## EXP-INV-02 《连号发票拆分报销》\n\n同一报销人同期提交号码连续的多张发票，存在拆分报销以规避审批限额嫌疑的，转人工专审并要求说明开票来源。\n\n- 适用规则：r3、invoice\n- 参数 consecutive = true"
+    },
+    {
+      "chunk_id": "fd5cdd2b-ff27-41bf-9a84-bd4d1aebaf36",
+      "type": "RAW",
+      "enabled": true,
+      "word_count": 124,
+      "content": "## EXP-INV-03 《重复报销禁止》\n\n同一发票号码在系统内只能报销一次；系统检测到重复提交的，自动拦截并标记历史报销单据供人工比对。\n\n- 适用规则：r4、invoice\n- 参数 dedup_key = \"invoice_number\""
+    },
+    {
+      "chunk_id": "4fa457e0-76e5-4653-8b01-4bbd1d1e79a9",
+      "type": "RAW",
+      "enabled": true,
+      "word_count": 150,
+      "content": "## EXP-OUT-01 《外包结算跨项目重复》\n\n同一供应商、同一金额、同一期间的外包结算单在两个及以上项目中出现的，触发跨项目重复计费核查，由项目管理方与财务共同认定。\n\n- 适用规则：r5、outsourcing\n- 参数 key = [\"vendor\",\"amount\",\"period\"]"
+    },
+    {
+      "chunk_id": "f52c463f-2f78-4ea7-91c3-2eb291cc0c4a",
+      "type": "RAW",
+      "enabled": true,
+      "word_count": 134,
+      "content": "## EXP-OUT-02 《外包单价漂移监测》\n\n同类外包工时或交付物单价较近六个月均价偏离超过 15% 的，触发单价漂移核查，要求供应商与项目组书面说明定价依据。\n\n- 适用规则：r5、outsourcing\n- 参数 drift_threshold = 0.15"
+    },
+    {
+      "chunk_id": "6a3d202b-9160-4097-bc0b-22ebc8d320e8",
+      "type": "RAW",
+      "enabled": true,
+      "word_count": 135,
+      "content": "## EXP-CHN-01 《渠道与买量结算勾稽》\n\n渠道分成与买量结算单必须与后台流水按结算周期勾稽；分成比例、结算周期出现异常波动的，转人工核查并留痕。\n\n- 适用规则：r5、channel\n- 参数 reconcile = \"settlement_vs_flow\""
+    },
+    {
+      "chunk_id": "7a05b933-5b80-4fb8-8a49-7e4380938f4f",
+      "type": "RAW",
+      "enabled": true,
+      "word_count": 143,
+      "content": "## EXP-PRJ-01 《项目里程碑预算偏差》\n\n研发项目实际开支相对立项预算与里程碑节点的偏离度超过 20% 的，触发偏差预警；审核尺度应随项目阶段（研发期/宣发期/长线运营期）相应调整。\n\n- 适用规则：r5、project\n- 参数 burn_rate_alert = 0.2"
+    },
+    {
+      "chunk_id": "1c9c481a-f6d1-4223-905c-a1abff47a540",
+      "type": "RAW",
+      "enabled": true,
+      "word_count": 100,
+      "content": "## EXP-ACC-01 《科目与票据类型一致性》\n\n报销科目必须与票据类型一致：交通票据不得列入会议费，餐饮发票不得列入培训费；科目错配的退回重新提交。\n\n- 适用规则：r7、accounting"
+    },
+    {
+      "chunk_id": "e9fd954c-9d06-419b-a868-586a52a38337",
+      "type": "RAW",
+      "enabled": true,
+      "word_count": 123,
+      "content": "## EXP-GEN-01 《日期逻辑校验》\n\n发票开具日期不得晚于报销提交日期；行程日期与发票开具期间明显矛盾的，转人工核查。\n\n- 适用规则：r6、general\n- 参数 rule = \"issue_date <= submit_date\""
+    },
+    {
+      "chunk_id": "b6bf9f5e-2ac7-4555-b3de-287748960841",
+      "type": "RAW",
+      "enabled": true,
+      "word_count": 121,
+      "content": "## EXP-GEN-02 《预算余额实时校验》\n\n报销提交时应实时校验对应预算科目余额，超预算的提交应在提单环节即时预警，不得进入事后审核环节。\n\n- 适用规则：r8、budget\n- 参数 check = \"pre_submission\""
+    },
+    {
+      "chunk_id": "b525c9f0-f6f4-44ce-b3b3-b2bbf3132648",
+      "type": "RAW",
+      "enabled": true,
+      "word_count": 112,
+      "content": "## EXP-LIM-01 《红线：资金支付人工双签》\n\n资金支付环节永远不纳入自动化范围，任何支付指令必须由两级授权人人工复核签字后执行。\n\n- 适用规则：redline、payment\n- 参数 auto = false"
+    },
+    {
+      "chunk_id": "7d168cc5-199e-4071-8164-b2761d6c718e",
+      "type": "RAW",
+      "enabled": true,
+      "word_count": 108,
+      "content": "## EXP-LIM-02 《红线：单笔超阈值转人工》\n\n单笔金额达到 5 万元及以上的开支事项，一律不得由系统自动通过，必须转人工专审。\n\n- 适用规则：redline\n- 参数 threshold = 50000"
+    },
+    {
+      "chunk_id": "ceeecb33-d41b-4b0f-a2a5-139d213e93eb",
+      "type": "RAW",
+      "enabled": true,
+      "word_count": 87,
+      "content": "## EXP-LIM-03 《红线：新供应商首笔》\n\n新供应商的首笔结算一律人工审核，重点核验供应商资质、开户信息与合同一致性。\n\n- 适用规则：redline、vendor"
+    },
+    {
+      "chunk_id": "48c09c62-7447-4b73-b332-33b17dfa0565",
+      "type": "RAW",
+      "enabled": true,
+      "word_count": 92,
+      "content": "## EXP-LIM-04 《红线：关联方交易》\n\n涉及关联方的开支事项一律人工审核并单独披露，不得进入任何自动化通过通道。\n\n- 适用规则：redline、related_party"
+    },
+    {
+      "chunk_id": "4ee337e3-96b8-4e45-a5c5-920f7fbfcf19",
+      "type": "RAW",
+      "enabled": true,
+      "word_count": 171,
+      "content": "## EXP-AI-01 《AI 岗位边界：意见与裁量分离》\n\nAI 审核助理仅出具审核意见与所依据的制度条款，审核结论由人工审核岗签字作出；岗位职责不因引入 AI 而变更，内控责任主体不变。\n\n- 适用规则：ai、governance\n- 参数 ai_role = \"advisor\"\n- 参数 final_signer = \"human\""
+    },
+    {
+      "chunk_id": "6609e47d-4a4a-4d96-8089-625004de04c5",
+      "type": "RAW",
+      "enabled": true,
+      "word_count": 158,
+      "content": "## EXP-AI-02 《审核轨迹全程留痕》\n\nAI 出具的每条审核意见及其引用的条款原文、模型版本号必须逐条存档，形成可回溯的审计轨迹，供内外部审计调阅。\n\n- 适用规则：ai、evidence\n- 参数 record = [\"ai_opinion\",\"model_version\",\"clause_text\"]"
+    },
+    {
+      "chunk_id": "b2f18289-8c0d-4367-8b8d-14805edb8aba",
+      "type": "RAW",
+      "enabled": true,
+      "word_count": 132,
+      "content": "## EXP-AI-03 《误判回流与规则迭代》\n\n人工推翻 AI 意见的案例应结构化入库（错误原因、对应规则），按月度迭代规则库与提示词，误判率变化趋势纳入审核质量报告。\n\n- 适用规则：ai、improvement\n- 参数 cycle = \"monthly\""
+    },
+    {
+      "chunk_id": "57e016c6-d0c1-49a9-b7b6-32fbd7c3fa2a",
+      "type": "RAW",
+      "enabled": true,
+      "word_count": 91,
+      "content": "## EXP-SVC-01 《拒绝即解释》\n\n单据被系统拦截或退回的，必须同时向提单人说明所依据的制度条款原文与修改建议，使每次拦截成为一次制度告知。\n\n- 适用规则：service"
+    },
+    {
+      "chunk_id": "8ab47a75-9c8f-46e1-a71e-a4b5fe5c8d10",
+      "type": "RAW",
+      "enabled": true,
+      "word_count": 104,
+      "content": "## EXP-SVC-02 《提单前置校验》\n\n系统应在提单环节提供要素抽取、预算校验与制度提示等前置服务，将问题拦截在提交之前，提升一次通过率。\n\n- 适用规则：service、pre_submission"
+    },
+    {
+      "chunk_id": "dde83ede-e4f0-4737-a016-4008c31ce9cc",
+      "type": "RAW",
+      "enabled": true,
+      "word_count": 125,
+      "content": "## EXP-SEC-01 《数据脱敏与权限最小化》\n\n进入模型处理的报销数据必须先行脱敏，模型服务权限按最小化原则配置，支持私有化部署选项；处理全程留痕可审计。\n\n- 适用规则：security、data\n- 参数 deploy = \"私有化可选\""
+    }
+  ]
+}
