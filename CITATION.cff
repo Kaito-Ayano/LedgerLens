@@ -12,6 +12,7 @@ date-released: "2026-12-15"
 license: MIT
 repository-code: "https://github.com/Kaito-Ayano/LedgerLens"
 url: "https://kaito-ayano.github.io/LedgerLens/"
+doi: "10.5281/zenodo.25216243"
 keywords:
   - internal audit
   - expense audit

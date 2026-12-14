@@ -1,5 +1,7 @@
 # LedgerLens · 内审 Skill 库（开支审核自动化原型）
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25216243.svg)](https://doi.org/10.5281/zenodo.25216243)
+
 > 一个产品、三个 skill：S1 自动执审 ｜ S2 供应商红线预检 ｜ S3 审核报告生成
 > 岗位=审核助理，结论由人工签批（EXP-AI-01）；四条红线永不自动化（EXP-LIM-01~04）。
 > 全部数据为种子固定的合成数据，不含任何真实单据或个人信息。
@@ -62,7 +64,7 @@ node ops/export_policy_md.js                  # 导出制度条款库（千帆�
 ## 版权与引用
 
 - **著作权人**：Kaito-Ayano（綾野カイト），2026 年。代码、文档、图表与合成数据集的著作权归作者所有，依据 MIT 许可授权使用；任何复制、分发或衍生作品须保留本仓库的版权声明与许可声明。
-- **学术引用**：引用格式见 `CITATION.cff`（GitHub 仓库页右侧 "Cite this repository" 可直接导出 BibTeX / APA）。版本归档与 DOI 由 Zenodo 对 release 自动分配。
+- **学术引用**：版本 v1.0.0 已在 Zenodo 归档，DOI `10.5281/zenodo.25216243`（全版本 DOI `10.5281/zenodo.25216242`）。引用格式见 `CITATION.cff`（GitHub 仓库页右侧 "Cite this repository" 可直接导出 BibTeX / APA）。归档记录：https://zenodo.org/records/25216243
 - **AI 生成内容声明**：制度条款库、合成单据、审计轨迹与评测结果均为程序化合成的演示数据（seed=20261214），不含任何真实企业单据、真实纳税人识别号或个人信息；在线应用的模型输出仅为审核建议，不构成审计结论，最终结论由人工签批（EXP-AI-01）。
 - **商用与再分发**：MIT 允许商业使用，但须保留版权与许可声明；以本仓库为基础的二次开发，建议在 README 中注明来源并链接本仓库。
 
