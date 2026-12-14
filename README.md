@@ -1,0 +1,51 @@
+# LedgerLens · 内审 Skill 库（开支审核自动化原型）
+
+> 一个产品、三个 skill：S1 自动执审 ｜ S2 供应商红线预检 ｜ S3 审核报告生成
+> 岗位=审核助理，结论由人工签批（EXP-AI-01）；四条红线永不自动化（EXP-LIM-01~04）。
+> 全部数据为种子固定的合成数据，不含任何真实单据或个人信息。
+
+## 架构
+
+```
+forge（合成+标注）→ rules（R1-R8 确定性引擎，参数来自条款包）
+                    → rag.js（条款检索：参数进规则引擎、原文供意见引用）
+                    → judge（融合：红线→专审 / 命中→复核 / 冲突→复核）
+                    → eval（ground truth 自动裁判）→ runs/（审计轨迹）
+```
+
+## 快速开始
+
+```bash
+node run.js                                   # MOCK 意见层，出指标报告 + 审计轨迹
+node s3/report_gen.js                         # 由最新 run 生成审核报告草稿（Markdown）
+node s2/vendor_preflight.js 新宇互动传媒1      # 供应商红线预检（含关联方识别）
+node s2/vendor_graph.html                     # 股权穿透图谱可视化（浏览器打开）
+DEEPSEEK_API_KEY=xxx node run.js --live       # 真实 deepseek-v4-pro 意见层
+node ops/export_policy_md.js                  # 导出制度条款库（千帆知识库上传件）
+```
+
+## 预跑指标（seed=20261214，60 张：30 植入 / 30 干净）
+
+| 指标 | 结果 |
+|---|---|
+| 问题检出率 | 30/30（100%） |
+| 误报率 | 0/30（0%） |
+| 红线捕获→人工专审 | 4/4 |
+| RAG recall@3 | 30/30（100%） |
+| 规则层时延 | ~0.14 ms/张 |
+
+## 设计三原则
+
+1. **确定性优先**：阈值不靠 LLM 记忆，条款 param 直接进规则引擎（通道A）；LLM 只拿原文引用做解释（通道B）。
+2. **责任架构**：AI 意见 + 依据条款逐条留痕；红线永不自动；人工签批出结论。
+3. **可迭代**：人工推翻案例 → 误判回流库 → 月度迭代规则库（EXP-AI-03）。
+
+## 路线图
+
+- 千帆 AppBuilder 接入：见 `docs/qianfan_checklist.md`
+- PaddleOCR 票据抽取（生产化，替换结构化直进）
+- 爱企查开放 API 接入（替换 S2 仿真数据，接口已预留）
+
+## License
+
+MIT（与 Sentinel 仓库一致）

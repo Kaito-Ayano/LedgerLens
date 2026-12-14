@@ -1,0 +1,72 @@
+{
+  "company": {
+    "name": "厦门示例科技有限公司",
+    "tax_id": "91350200MA0000000X",
+    "legal_rep": "陈明远",
+    "directors": ["陈明远", "张伟", "李静"],
+    "insiders": ["陈明远", "张伟", "李静", "EMP-03", "EMP-07"]
+  },
+  "vendors": [
+    {
+      "name": "恒瑞美术外包",
+      "status": "存续",
+      "established": "2019-03-11",
+      "legal_rep": "王建国",
+      "registered_capital": "500万元",
+      "shareholders": [
+        { "name": "王建国", "pct": 70 },
+        { "name": "厦门启程投资合伙企业（有限合伙）", "pct": 30 }
+      ],
+      "in_house_registry": true
+    },
+    {
+      "name": "启明软件服务",
+      "status": "存续",
+      "established": "2017-08-02",
+      "legal_rep": "赵启明",
+      "registered_capital": "1000万元",
+      "shareholders": [
+        { "name": "赵启明", "pct": 60 },
+        { "name": "厦门启程投资合伙企业（有限合伙）", "pct": 40 }
+      ],
+      "in_house_registry": true
+    },
+    {
+      "name": "新宇互动传媒1",
+      "status": "存续",
+      "established": "2026-09-15",
+      "legal_rep": "张伟",
+      "registered_capital": "50万元",
+      "shareholders": [
+        { "name": "张伟", "pct": 90 },
+        { "name": "刘晓芸", "pct": 10 }
+      ],
+      "in_house_registry": false,
+      "note": "成立不足 6 个月、注册资本 50 万；法人张伟为本公司董事 → 关联方"
+    },
+    {
+      "name": "星驰设计工作",
+      "status": "存续",
+      "established": "2021-06-30",
+      "legal_rep": "刘晓芸",
+      "registered_capital": "100万元",
+      "shareholders": [
+        { "name": "刘晓芸", "pct": 100 }
+      ],
+      "in_house_registry": true,
+      "note": "与新宇互动传媒1 的股东刘晓芸重名 → 集团/关联提示（非红线，需人工确认是否同一人）"
+    },
+    {
+      "name": "云途数据服务",
+      "status": "存续",
+      "established": "2020-01-20",
+      "legal_rep": "周云途",
+      "registered_capital": "800万元",
+      "shareholders": [
+        { "name": "周云途", "pct": 55 },
+        { "name": "林小满", "pct": 45 }
+      ],
+      "in_house_registry": true
+    }
+  ]
+}

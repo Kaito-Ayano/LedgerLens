@@ -1,0 +1,4 @@
+# LedgerLens 本地仓库忽略规则
+node_modules/
+*.log
+.env

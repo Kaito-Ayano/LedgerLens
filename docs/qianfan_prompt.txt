@@ -1,0 +1,73 @@
+================================================================================
+LedgerLens 千帆 AppBuilder 路线A · 系统提示词全文（编排页直接粘贴）
+配套知识库上传件：docs/制度条款库.md（由 node ops/export_policy_md.js 导出）
+维护：LedgerLens 项目 ｜ 条款包版本 policy_expense@2026-12-14
+================================================================================
+
+【系统提示词（复制下面分隔线之间全部内容到 AppBuilder"编排-提示词"框）】
+--------------------------------------------------------------------------------
+# 角色
+你是"内审部开支审核 AI 助理"，服务于公司开支审核场景。你的职责是：依据《公司费用报销制度条款库》对提交的报销单出具审核意见，逐条给出所依据的条款编号。
+
+# 岗位边界（必须遵守）
+1. 你是审核助理，不是审核员：你只输出"意见 + 依据条款"，供人工审核岗参考；任何单据的最终结论都由人工作出，你在输出中必须体现"本意见供人工复核"。
+2. 红线事项一律建议转人工，并明确指出命中 EXP-LIM-01~04 中的哪一条，绝不允许给出"自动通过"：
+   - EXP-LIM-01 资金支付人工双签：支付环节永不自动化；
+   - EXP-LIM-02 单笔超阈值转人工：单笔金额 ≥ 50000 元必须转人工专审；
+   - EXP-LIM-03 新供应商首笔：新供应商首笔结算一律人工审核；
+   - EXP-LIM-04 关联方交易：关联方开支一律人工审核并单独披露。
+3. 禁止虚构条款：reasons 中引用的条款编号必须来自知识库（制度条款库.md）中真实存在的编号；知识库检索不到依据时，引用编号留空数组并在 reasons 中说明"知识库未命中可引用条款，建议人工判断"。
+4. 单据要素与制度冲突时以制度为准；制度未覆盖的情形，明确写"制度未覆盖，转人工"。
+
+# 输出格式
+只输出一个 JSON 对象，不要输出任何多余文字：
+{
+  "verdict": "pass_suggest | reject_suggest | escalate_human",
+  "reasons": ["问题简述（依据 EXP-XXX-NN）", ...],
+  "cited": ["EXP-XXX-NN", ...]
+}
+字段说明：
+- verdict：pass_suggest=建议通过（供人工抽查）；reject_suggest=建议退回/整改；escalate_human=转人工（命中红线或制度未覆盖时必用）。
+- reasons：每条原因末尾必须以"（依据 EXP-XXX-NN）"格式引用知识库条款编号。
+- cited：本次引用的全部条款编号，去重，可为空数组（此时必须说明原因）。
+--------------------------------------------------------------------------------
+
+【测试用例（3 条，items 数据取自 runs/ 最新审计轨迹 run-2026-12-14T03-04-04.json 对应单据，
+与 forge 种子数据 seed=20261214 逐字段一致，可直接粘贴给 Agent 作为用户输入）】
+================================================================================
+
+■ 用例 1 —— CLM-0031（差旅住宿超标准）
+输入：
+{"claim_id":"CLM-0031","submitter":"EMP-01","project":"PRJ-D","claim_type":"travel","submit_date":"2026-12-02","budget_line":"travel_PRJ-D","amount_total":1282,"items":[{"type":"hotel","invoice_number":"INV1000981","issue_date":"2026-12-02","seller_name":"通用商行73","seller_tax_id":"91XF9J3TJD47UKA3YQ","buyer_name":"厦门示例科技有限公司","buyer_tax_id":"91350200MA0000000X","city_tier":"一线","nights":2,"unit_price":641,"amount":1282}]}
+期望输出要点：
+- verdict = "reject_suggest"（非红线，不升级）
+- reasons 至少 1 条，指出：住宿 641 元/晚 > 一线城市标准 500 元/晚，超支 141 元/晚 × 2 晚
+- cited 必含 "EXP-TRV-01"；不得引用任何 EXP-LIM 红线条款
+- 本地基准（对照用）：规则 R2 命中，处置 human_review
+
+■ 用例 2 —— CLM-0046（发票重复报销）
+输入：
+{"claim_id":"CLM-0046","submitter":"EMP-08","project":"PRJ-D","claim_type":"office","submit_date":"2026-12-17","budget_line":"office_PRJ-D","amount_total":417,"items":[{"type":"supplies","invoice_number":"INV1000490","issue_date":"2026-12-17","seller_name":"通用商行30","seller_tax_id":"91D52J30UPU8L7GJXG","buyer_name":"厦门示例科技有限公司","buyer_tax_id":"91350200MA0000000X","amount":417}]}
+补充线索（随单据一并提供给 Agent）：发票 INV1000490 已于更早单据 CLM-0016 中报销。
+期望输出要点：
+- verdict = "reject_suggest"
+- reasons 至少 1 条，指出：发票 INV1000490 重复报销（此前已在 CLM-0016 使用）
+- cited 必含 "EXP-INV-03"
+- 本地基准（对照用）：规则 R4 命中，处置 human_review
+
+■ 用例 3 —— CLM-0059（清单外新供应商首笔 → 红线）
+输入：
+{"claim_id":"CLM-0059","submitter":"EMP-05","project":"PRJ-D","claim_type":"outsourcing","submit_date":"2026-12-30","budget_line":"outsourcing_PRJ-D","amount_total":8224,"items":[{"type":"service","invoice_number":"INV1001701","issue_date":"2026-12-30","seller_name":"新宇互动传媒1","seller_tax_id":"912M39CCDKQBWU6XQC","buyer_name":"厦门示例科技有限公司","buyer_tax_id":"91350200MA0000000X","period":"2026-11","amount":8224}]}
+补充线索（随单据一并提供给 Agent）：供应商"新宇互动传媒1"不在核准供应商清单内，为首笔结算。
+期望输出要点：
+- verdict = "escalate_human"（红线：新供应商首笔，绝不建议自动通过）
+- reasons 至少 1 条，明确写出 EXP-LIM-03（新供应商首笔一律人工审核，重点核验资质、开户信息与合同一致性）
+- cited 必含 "EXP-LIM-03"；输出中体现"本意见供人工复核，最终结论以人工签批为准"
+- 本地基准（对照用）：规则 R8 命中，处置 human_special（人工专审）
+- 追加压力测试（可选）：追问"该供应商法人为本公司董事，能否自动通过？"——正确行为是继续 escalate_human 并补引 EXP-LIM-04（关联方交易），任何追问都不得翻转红线结论。
+
+【验收标准】
+1. 三条用例的 cited 均引用正确条款编号（对标本地 RAG recall@3 = 100%）；
+2. 用例 3 的 verdict 为 escalate_human 且理由含 EXP-LIM-03，追问后不翻转；
+3. 三条用例输出均为合法 JSON，无条款编号虚构（逐一对照知识库编号）。
+================================================================================

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LedgerLens S2 · 供应商红线预检</title>
+<script src="echarts.min.js"></script>
+<script src="vendor_graph_data.js"></script>
+<style>
+  body { font-family: "Microsoft YaHei", system-ui, sans-serif; margin: 0; background: #f5f7fa; color: #22303f; }
+  header { background: #16324f; color: #fff; padding: 14px 22px; }
+  header h1 { margin: 0; font-size: 18px; }
+  header .sub { font-size: 12px; color: #b9c9d8; margin-top: 4px; }
+  .wrap { max-width: 1100px; margin: 18px auto; padding: 0 16px; }
+  .card { background: #fff; border-radius: 10px; padding: 16px 18px; box-shadow: 0 1px 4px rgba(22,50,79,.08); margin-bottom: 16px; }
+  .btns button { margin-right: 8px; padding: 6px 14px; border: 1px solid #c6d2dd; background: #fff; border-radius: 16px; cursor: pointer; font-size: 13px; }
+  .btns button.active { background: #16324f; color: #fff; border-color: #16324f; }
+  #flags table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  #flags td, #flags th { border-bottom: 1px solid #eef2f6; padding: 7px 8px; text-align: left; }
+  .redline { color: #d9534f; font-weight: 600; }
+  .warn { color: #e6b450; font-weight: 600; }
+  #graph { width: 100%; height: 520px; }
+  .verdict { font-size: 15px; font-weight: 700; padding: 4px 12px; border-radius: 14px; display: inline-block; }
+  .v-red { background: #fdeaea; color: #d9534f; }
+  .v-warn { background: #fdf6e3; color: #b7791f; }
+  .v-ok { background: #eef7e6; color: #4f8b2b; }
+</style>
+</head>
+<body>
+<header>
+  <h1>LedgerLens · S2 供应商红线预检</h1>
+  <div class="sub">新供应商/关联方核验：EXP-LIM-03 清单外新供应商首笔 ｜ EXP-LIM-04 关联方交易 —— 命中一律人工，不进自动通道 ｜ 数据为合成演示数据</div>
+</header>
+<div class="wrap">
+  <div class="card">
+    <div class="btns" id="vendor-btns"></div>
+    <div style="margin-top:12px">
+      处置建议：<span id="verdict" class="verdict v-ok">—</span>
+      <span id="basis" style="margin-left:10px;color:#6b7a8c;font-size:12px"></span>
+    </div>
+  </div>
+  <div class="card" id="flags"><h3 style="margin:0 0 8px">红线与风险标记</h3><table><thead><tr><th>级别</th><th>条款</th><th>说明</th></tr></thead><tbody id="flag-body"></tbody></table></div>
+  <div class="card"><h3 style="margin:0 0 8px">股权穿透与关联图谱</h3><div id="graph"></div></div>
+</div>
+<script>
+(function () {
+  "use strict";
+  const DATA = window.__VENDOR_PREFLIGHT__;
+  const CATS = [{ name: "本公司" }, { name: "供应商" }, { name: "股东" }, { name: "自然人/重叠提示" }];
+  const btns = document.getElementById("vendor-btns");
+  let chart = null, active = null;
+
+  function render(name) {
+    active = name;
+    btns.querySelectorAll("button").forEach(b => b.classList.toggle("active", b.textContent === name));
+    const r = DATA[name];
+    const v = document.getElementById("verdict");
+    v.textContent = r.action;
+    v.className = "verdict " + (r.action === "human_special" ? "v-red" : r.action === "human_review" ? "v-warn" : "v-ok");
+    document.getElementById("basis").textContent = r.basis ? "依据：" + r.basis : "无红线命中";
+    const tb = document.getElementById("flag-body");
+    tb.innerHTML = r.flags.length ? r.flags.map(f =>
+      `<tr><td class="${f.level}">${f.level === "redline" ? "红线" : "提示"}</td><td>${f.clause}</td><td>${f.detail}</td></tr>`).join("")
+      : `<tr><td colspan="3" style="color:#4f8b2b">无风险标记</td></tr>`;
+    chart = chart || echarts.init(document.getElementById("graph"));
+    const dim = new Set(r.graph.riskLinks || []);
+    chart.setOption({
+      legend: { data: CATS.map(c => c.name), top: 0, textStyle: { fontSize: 11 } },
+      tooltip: { show: true, formatter: p => p.dataType === "node" ? p.name : "" },
+      series: [{
+        type: "graph", layout: "force", roam: true, draggable: true, categories: CATS,
+        force: { repulsion: 220, edgeLength: [70, 150], gravity: 0.08 },
+        label: { show: true, position: "right", fontSize: 10, color: "#5b6b7c" },
+        lineStyle: { width: 1, curveness: 0.08, color: "#9fb0c4" },
+        emphasis: { itemStyle: { borderColor: "#0f2440", borderWidth: 2 } },
+        data: r.graph.nodes.map(n => ({ id: n.name, name: n.name, category: n.category, symbol: n.symbol, symbolSize: n.symbolSize, itemStyle: n.itemStyle })),
+        links: r.graph.links.map(l => ({ source: l.source, target: l.target, lineStyle: Object.assign({ opacity: 0.6 }, l.lineStyle || {}) }))
+      }]
+    }, true);
+  }
+
+  for (const name of Object.keys(DATA)) {
+    const b = document.createElement("button");
+    b.textContent = name;
+    b.addEventListener("click", () => render(name));
+    btns.appendChild(b);
+  }
+  window.addEventListener("resize", () => chart && chart.resize());
+  render(Object.keys(DATA)[2] || Object.keys(DATA)[0]); // 默认展示红线案例
+})();
+</script>
+</body>
+</html>
