@@ -4,6 +4,19 @@
 > 岗位=审核助理，结论由人工签批（EXP-AI-01）；四条红线永不自动化（EXP-LIM-01~04）。
 > 全部数据为种子固定的合成数据，不含任何真实单据或个人信息。
 
+## 在线应用
+
+**https://appbuilder.baidu.com/s/f340ij5s** —— 千帆 AppBuilder 已发布 v2（2026-12-15 03:46）
+
+| 项 | 值 |
+|---|---|
+| 规划思考 / 总结生成模型 | ERNIE-4.5-Turbo-32K |
+| 知识库 | LedgerLens制度条款库：23 条参数化条款 / 24 切片 / multilingual-embedding |
+| 检索计费 | 共享资源知识检索 · 按次后付（0.002 元/次） |
+| appId | 831cec36-e8e1-464f-b802-38ea6dbc45b6 |
+
+实测（对外分享页，非控制台调试）：住宿 641 元/晚 × 2 晚（一线城市）→ `reject_suggest`，`cited=["EXP-TRV-01"]`，理由里引用了条款原文细节；红线问询四条 EXP-LIM-01~04 全部命中，无"自动通过"表述。
+
 ## 架构
 
 ```
@@ -42,7 +55,7 @@ node ops/export_policy_md.js                  # 导出制度条款库（千帆�
 
 ## 路线图
 
-- 千帆 AppBuilder 接入：见 `docs/qianfan_checklist.md`
+- 千帆 AppBuilder 接入：**已完成**（v2 已发布，见上方「在线应用」；清单见 `docs/qianfan_checklist.md`）
 - PaddleOCR 票据抽取（生产化，替换结构化直进）
 - 爱企查开放 API 接入（替换 S2 仿真数据，接口已预留）
 
