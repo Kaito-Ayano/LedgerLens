@@ -1,11 +1,13 @@
-﻿# 千帆 AppBuilder 接入清单（15–30 分钟，需你的百度智能云账号）
+# 千帆 AppBuilder 接入清单（15–30 分钟，需你的百度智能云账号）
 
 > 目标：把本地已跑通的 LedgerLens 三段式，长到百度自家的 Agent 平台上（知识库托管 RAG + 插件编排）。
 > 路线 A 零代码 15 分钟出效果；路线 B 插件化 30 分钟，把本地规则引擎接进去。
 
 ## 准备（5 分钟）
-- [ ] 注册/登录 [百度智能云](https://cloud.baidu.com) → 实名认证
-- [ ] 进入 千帆大模型平台 → **AppBuilder**（新用户有免费体验额度）
+- [x] ~~脚本化供给~~ **已完成（2026-12-14）**：`node ops/qianfan_kb_setup.js` 已自动创建知识库并上传条款库
+  - knowledgeBaseId：`2c48da6e-5c90-4d3e-8f60-99564c2b0a88`
+  - 文档：制度条款库.md（documentId `4933b6ef-f2c8-4577-8e91-df2cc577f5ad`，状态 available）
+  - 待办：检索测试需开通千帆计费（402 BillingError → 控制台开通后付费/充值后重跑 `node ops/qianfan_kb_setup.js` 即可，脚本幂等）
 - [ ] 先在本地执行 `node ops/export_policy_md.js`，得到 `docs/制度条款库.md`（上传件）
 
 ## 路线 A：知识库 + 编排（约 15 分钟，零代码）

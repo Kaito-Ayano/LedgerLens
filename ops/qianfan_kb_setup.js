@@ -11,15 +11,29 @@ const path = require("path");
 const crypto = require("crypto");
 
 const BASE = process.env.QIANFAN_BASE_URL || "https://qianfan.baidubce.com/v2";
-const KB_NAME = "LedgerLens 制度条款库";
+const KB_NAME = "LedgerLens制度条款库";
 const DOC_PATH = path.join(__dirname, "..", "docs", "制度条款库.md");
 const uuid = () => crypto.randomUUID();
 
 function client() {
+  // .env 加载（ledgerlens/.env，已被 .gitignore 忽略）：key 也可以放这里，避免进聊天记录
+  const envPath = path.join(__dirname, "..", ".env");
+  if (fs.existsSync(envPath)) {
+    for (const line of fs.readFileSync(envPath, "utf8").split(/\r?\n/)) {
+      const m = line.match(/^\s*([A-Z_][A-Z0-9_]*)\s*=\s*(.+)\s*$/);
+      if (m && !process.env[m[1]]) process.env[m[1]] = m[2].replace(/^["']|["']$/g, "");
+    }
+  }
   const key = process.env.QIANFAN_API_KEY;
   if (!key) {
-    console.error("缺少 QIANFAN_API_KEY（环境变量）。获取方式：千帆控制台 → API Key 管理 → 创建。");
-    console.error("key 只放环境变量，绝不写入文件/仓库/聊天记录。");
+    console.error("缺少 QIANFAN_API_KEY。获取方式：千帆控制台 → API Key 管理 → 创建。");
+    console.error("key 只放环境变量或 ledgerlens/.env（一行：QIANFAN_API_KEY=你的key），绝不写入仓库/聊天记录。");
+    process.exit(1);
+  }
+  if (!/^[\x21-\x7e]+$/.test(key)) {
+    console.error(".env 内容不对：key 含中文或空格等非法字符（读到长度 " + key.length + "）。");
+    console.error("正确格式：.env 文件里只有一行 —— QIANFAN_API_KEY=bce-v3/ALTAK-xxxx");
+    console.error("常见原因：把要运行的命令保存进了文件。命令应在 PowerShell 窗口里运行，不是保存。");
     process.exit(1);
   }
   return { Authorization: "Bearer " + key, "Content-Type": "application/json" };
@@ -45,7 +59,11 @@ async function createKB(headers) {
   const url = BASE + "/knowledgeBase?Action=CreateKnowledgeBase&clientToken=" + uuid();
   const json = await call(headers, url, {
     method: "POST", headers,
-    body: JSON.stringify({ name: KB_NAME, description: "开支审核 AI 引用条款库（LedgerLens 合成演示制度，23 条参数化条款）" }),
+    body: JSON.stringify({
+      name: KB_NAME,
+      description: "开支审核 AI 引用条款库（LedgerLens 合成演示制度，23 条参数化条款）",
+      config: { index: { type: "public" } },
+    }),
   });
   return json;
 }
@@ -55,7 +73,15 @@ async function uploadDoc(headers, kbId, docPath) {
   const buf = fs.readFileSync(docPath);
   const fd = new FormData();
   fd.append("file", new Blob([buf], { type: "text/markdown" }), path.basename(docPath));
-  fd.append("payload", JSON.stringify({ id: kbId, contentFormat: "raw_text" }));
+  fd.append("payload", JSON.stringify({
+    id: kbId,
+    contentFormat: "rawText",
+    source: { type: "file" },
+    processOption: {
+      template: "default",
+      chunker: { choices: ["separator"], separator: { separators: ["\n\n"], targetLength: 400, overlapRate: 0.25 } },
+    },
+  }));
   const res = await fetch(url, { method: "POST", headers: { Authorization: headers.Authorization }, body: fd });
   const text = await res.text();
   let json = {}; try { json = JSON.parse(text); } catch (e) { json = { raw: text.slice(0, 300) }; }
@@ -70,14 +96,15 @@ async function describeDocs(headers, kbId) {
 }
 
 async function pollReady(headers, kbId, maxSec) {
-  const deadline = Date.now() + (maxSec || 90) * 1000;
+  const deadline = Date.now() + (maxSec || 120) * 1000;
   while (Date.now() < deadline) {
     const r = await describeDocs(headers, kbId);
     const docs = r.data || [];
     if (docs.length) {
       const st = docs.map(d => d.status);
       console.log("  [轮询] 文档状态：" + st.join(","));
-      if (st.every(s => /available|enabled/i.test(s))) return docs;
+      if (st.every(s => /available|enabled|success|已生效/i.test(s))) return docs;
+      if (st.some(s => /fail|error/i.test(s))) throw new Error("文档解析失败：" + JSON.stringify(docs));
     }
     await new Promise(r => setTimeout(r, 6000));
   }
@@ -87,7 +114,7 @@ async function pollReady(headers, kbId, maxSec) {
 async function queryTest(headers, kbId, query) {
   return call(headers, BASE + "/knowledgebases/query", {
     method: "POST", headers,
-    body: JSON.stringify({ query, knowledgebase_ids: [kbId], top: 3, rank_score_threshold: 0.1 }),
+    body: JSON.stringify({ query, knowledgebase_ids: [kbId], top: 3 }),
   });
 }
 
