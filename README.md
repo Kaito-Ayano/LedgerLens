@@ -60,7 +60,7 @@ node ops/export_policy_md.js                  # 导出制度条款库（千帆�
 
 ## 路线图
 
-- 千帆 AppBuilder 接入：**已完成**（v2 已发布，见上方「在线应用」；清单见 `docs/qianfan_checklist.md`）
+- 千帆 AppBuilder 接入：**已完成**（线上为 v7，见上方「在线应用」；生效提示词见 `docs/qianfan_sysprompt_only.txt`，`docs/qianfan_prompt.txt` 为早期路线A、已停用；清单见 `docs/qianfan_checklist.md`）
 - PaddleOCR 票据抽取（生产化，替换结构化直进）
 - 爱企查开放 API 接入（替换 S2 仿真数据，接口已预留）
 

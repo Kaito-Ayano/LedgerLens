@@ -2,3 +2,6 @@
 node_modules/
 *.log
 .env
+
+# 本地工作产物：pandoc 中间 HTML、A4 打印 PDF 副本、打包 zip（入仓的是 docs/制度条款库.pdf）
+dist/
