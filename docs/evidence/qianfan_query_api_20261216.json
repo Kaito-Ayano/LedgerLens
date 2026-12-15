@@ -1,0 +1,37 @@
+{
+  "tested_at": "2026-12-15T20:20:40.585Z",
+  "knowledge_base_id": "2c48da6e-5c90-4d3e-8f60-99564c2b0a88",
+  "note": "计费开通后 API 通道检索验收（与控制台命中测试互为印证）",
+  "cases": [
+    {
+      "query": "差旅住宿费报销标准上限",
+      "expected": "EXP-TRV-01",
+      "hit": true,
+      "top3_headers": [
+        null,
+        "EXP-TRV-01",
+        "EXP-ENT-01"
+      ]
+    },
+    {
+      "query": "发票抬头与税号必须一致",
+      "expected": "EXP-INV-01",
+      "hit": true,
+      "top3_headers": [
+        "EXP-INV-01",
+        null,
+        "EXP-ACC-01"
+      ]
+    },
+    {
+      "query": "供应商跨项目重复计费",
+      "expected": "EXP-OUT-01",
+      "hit": true,
+      "top3_headers": [
+        null,
+        "EXP-OUT-01",
+        null
+      ]
+    }
+  ]
+}
