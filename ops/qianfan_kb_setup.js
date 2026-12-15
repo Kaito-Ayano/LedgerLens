@@ -154,7 +154,7 @@ async function main() {
 
   console.log("\n=== 完成 ===");
   console.log("knowledgeBaseId=" + kb.id + "（记录下来，控制台建应用时挂载这个知识库）");
-  console.log("下一步：控制台 AppBuilder 建应用 → 挂载该知识库 → 粘贴 docs/qianfan_prompt.txt 的系统提示词 → 用 qianfan_checklist.md 的三条用例测试 → 发布。");
+  console.log("下一步：控制台 AppBuilder 建应用 → 挂载该知识库 → 粘贴 docs/qianfan_sysprompt_only.txt（v7 生效版；qianfan_prompt.txt 为早期路线A，已停用）的系统提示词 → 用 qianfan_checklist.md 的三条用例测试 → 发布。");
 }
 
 main().catch(e => { console.error("失败:", e.message || e); process.exit(1); });
