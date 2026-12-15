@@ -1,6 +1,6 @@
 # LedgerLens · 内审 Skill 库（开支审核自动化原型）
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25231432.svg)](https://doi.org/10.5281/zenodo.25231432) [![Release](https://img.shields.io/badge/release-v1.0.0-blue)](https://github.com/Kaito-Ayano/LedgerLens/releases/tag/v1.0.0)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25231432.svg)](https://doi.org/10.5281/zenodo.25231432) [![Release](https://img.shields.io/badge/release-v1.0.1-blue)](https://github.com/Kaito-Ayano/LedgerLens/releases/tag/v1.0.1)
 
 > 一个产品、三个 skill：S1 自动执审 ｜ S2 供应商红线预检 ｜ S3 审核报告生成
 > 岗位=审核助理，结论由人工签批（EXP-AI-01）；四条红线永不自动化（EXP-LIM-01~04）。
