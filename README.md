@@ -1,6 +1,6 @@
 # LedgerLens · 内审 Skill 库（开支审核自动化原型）
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25216243.svg)](https://doi.org/10.5281/zenodo.25216243)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25216243.svg)](https://doi.org/10.5281/zenodo.25216243) [![Release](https://img.shields.io/badge/release-v1.0.0-blue)](https://github.com/Kaito-Ayano/LedgerLens/releases/tag/v1.0.0)
 
 > 一个产品、三个 skill：S1 自动执审 ｜ S2 供应商红线预检 ｜ S3 审核报告生成
 > 岗位=审核助理，结论由人工签批（EXP-AI-01）；四条红线永不自动化（EXP-LIM-01~04）。
@@ -8,14 +8,14 @@
 
 ## 在线应用
 
-**https://appbuilder.baidu.com/s/f340ij5s** —— 千帆 AppBuilder 已发布 v3（2026-12-15 04:45），并已上架「模板案例」（04:46，分类：企业服务 / 办公人事，不允许复制）
+**https://appbuilder.baidu.com/s/f340ij5s** —— 千帆 AppBuilder 已发布 v6（2026-12-15 05:12），并已上架「模板案例」（同步 05:12，分类：企业服务 / 办公人事，不允许复制）
 
 | 项 | 值 |
 |---|---|
-| 规划思考 / 总结生成模型 | ERNIE-4.5-Turbo-32K |
-| 知识库 | LedgerLens制度条款库：23 条参数化条款 / 24 切片 / multilingual-embedding |
+| 规划思考 / 总结生成模型 | DeepSeek-V4.1-Flash-1017（v6 起，此前版本为 ERNIE-4.5-Turbo-32K） |
+| 知识库 | LedgerLens制度条款库：`制度条款库.md`（2983 字符）+ `制度条款库.pdf`（5 标准页，2995 字符，开启版面分析） |
 | 检索计费 | 共享资源知识检索 · 按次后付（0.002 元/次） |
-| 发布配置 | 展示执行过程：已开启（对话可见思考与工具调用过程） |
+| 发布配置 | 展示执行过程：已开启；展示回答参考的知识库原文：已开启（v4 起） |
 | 上架状态 | 模板案例已上架，公开可搜索；「允许复制」关闭，防止配置被直接复用 |
 | appId | 831cec36-e8e1-464f-b802-38ea6dbc45b6 |
 
