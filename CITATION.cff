@@ -7,12 +7,12 @@ authors:
   - family-names: "Ayano"
     given-names: "Kaito"
     orcid: "https://orcid.org/0009-0009-1863-7978"
-version: 1.0.0
+version: 1.0.1
 date-released: "2026-12-15"
 license: MIT
 repository-code: "https://github.com/Kaito-Ayano/LedgerLens"
 url: "https://kaito-ayano.github.io/LedgerLens/"
-doi: "10.5281/zenodo.25216243"
+doi: "10.5281/zenodo.25231432"
 keywords:
   - internal audit
   - expense audit
